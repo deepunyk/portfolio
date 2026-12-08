@@ -8,6 +8,6 @@ export default function Image() {
   return ogImage({
     title: "Deepak Nayak",
     subtitle:
-      "Lead engineer in Bengaluru. Built ClearFeed's backend from an empty repo; now leads the team. Notes on integrations, reliability, Postgres and coding agents.",
+      "Lead engineer in Bengaluru. First engineer at ClearFeed, now leading its backend team. Notes on integrations, reliability, Postgres and coding agents.",
   });
 }

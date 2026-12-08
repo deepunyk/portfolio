@@ -21,7 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const description =
-  "Deepak Nayak, lead engineer in Bengaluru. First engineer at ClearFeed, where he built the backend from an empty repo and now leads the team. Writing on integrations, reliability, Postgres, AI agents and developer tooling.";
+  "Deepak Nayak, lead engineer in Bengaluru. First engineer at ClearFeed, where he wrote the first version of the backend and now leads the team. Writing on integrations, reliability, Postgres, AI agents and developer tooling.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

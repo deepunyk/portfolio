@@ -52,6 +52,13 @@ export default function Home() {
           ways. More and more often an AI agent answers it before a person sees it.
         </p>
         <p>
+          We sell against support platforms many times our size, including some of the helpdesks we
+          sync with, and we keep taking customers from them with a fraction of their headcount. That
+          only works if we ship faster than they do and get the awkward details right, like a
+          shared channel with two companies in it, where a bigger product&apos;s integration tends
+          to give up.
+        </p>
+        <p>
           Underneath, that means a backend which assumes every platform it talks to will
           eventually lie to it. I&apos;ve chased a{" "}
           <PostLink slug="slack-connect-the-one-event-problem">
@@ -66,19 +73,19 @@ export default function Home() {
           <Link href="/blog" className="prose-link">here</Link>.
         </p>
         <p>
-          I started that backend from an empty repo in 2021, back when I was the only engineer.
-          Nobody has rewritten it since. It now takes in over 10 million events a day at 99.99%
-          uptime, and the team working on it is 15 engineers that I&apos;ve led since 2024.
+          I joined in 2021 as the only engineer and wrote the first version of that backend myself.
+          We never rewrote it; it grew. It now takes in over 10 million events a day at 99.99%
+          uptime, and I&apos;ve led the team working on it, 15 engineers today, since 2024.
         </p>
         <p>
           <span className="font-mono text-xs tracking-wider text-[var(--faint)] uppercase">
             Now
           </span>{" "}
-          Whatever is most on fire, or most unclear. This year that has been a new messaging
+          Whatever is most on fire, or most unclear. Recently that has meant a new messaging
           channel built end to end, UI included, the AI agents that close a good share of tickets
           on their own, a slow query or two that only showed up at one customer&apos;s scale, and
-          tearing out the build tooling because it was slower than the people using it. I review
-          the designs that are hard to undo, and lately{" "}
+          tearing out build tooling that had become slower than the people using it. I review the
+          designs that are hard to undo, and{" "}
           <PostLink slug="how-i-run-coding-agents">
             coding agents
           </PostLink>{" "}
