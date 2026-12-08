@@ -177,7 +177,9 @@ export default function Home() {
       <section className="mt-16">
         <h2 className="text-xl">Before ClearFeed</h2>
         <p className="mt-4 text-[15px] leading-[1.75] text-[var(--muted)]">
-          I did contract work while finishing a computer science degree at VTU. At 3D Usher I built an
+          I spent my college years at VTU building whatever people would let me: a string of small
+          Flutter apps for my college, a local temple and anyone else who asked, a few hardware
+          hacks, and some contracts that went further. Two of those stand out. At 3D Usher I built an
           instant-quoting engine that priced 3D parts from their actual geometry, holes and grooves
           included; Zetwerk later cited it as a key reason for acqui-hiring the company, and I{" "}
           <PostLink slug="using-threejs-for-instant-quoting-at-3d-usher">wrote about it</PostLink>.
