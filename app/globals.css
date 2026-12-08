@@ -76,3 +76,12 @@ a {
 ::selection {
   background: color-mix(in srgb, var(--accent) 25%, transparent);
 }
+
+/* Code blocks highlighted by rehype-pretty-code: one span per line */
+pre > code[data-language] {
+  display: grid;
+}
+
+[data-rehype-pretty-code-figure] {
+  margin: 0;
+}

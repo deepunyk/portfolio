@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { featuredPosts, profile } from "@/content/site";
+import { featuredPosts, nav, profile } from "@/content/site";
 import { getAllPostsMeta } from "@/lib/blog";
+import { getWorkEntries } from "@/lib/work";
 
 function shortDate(date: string) {
   return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
@@ -23,6 +24,7 @@ function PostLink({ slug, children }: { slug: string; children: React.ReactNode 
 export default function Home() {
   const posts = getAllPostsMeta();
   const latestPosts = posts.filter((post) => featuredPosts.includes(post.slug));
+  const work = getWorkEntries();
 
   return (
     <main className="mx-auto w-full max-w-[640px] flex-1 px-5 pt-16 pb-20 md:pt-24">
@@ -42,6 +44,14 @@ export default function Home() {
           </p>
         </div>
       </header>
+
+      <nav className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-sm text-[var(--muted)]">
+        {nav.map((item) => (
+          <Link key={item.href} href={item.href} className="hover:text-[var(--accent)]">
+            {item.label}
+          </Link>
+        ))}
+      </nav>
 
       <section className="mt-10 space-y-5 text-[16px] leading-[1.75]">
         <p>
@@ -78,20 +88,38 @@ export default function Home() {
           uptime, and I&apos;ve led the team working on it, 15 engineers today, since 2024.
         </p>
         <p>
-          <span className="font-mono text-xs tracking-wider text-[var(--faint)] uppercase">
-            Now
-          </span>{" "}
-          Whatever is most on fire, or most unclear. Recently that has meant a new messaging
-          channel built end to end, UI included, the AI agents that close a good share of tickets
-          on their own, a slow query or two that only showed up at one customer&apos;s scale, and
-          tearing out build tooling that had become slower than the people using it. I review the
-          designs that are hard to undo, and{" "}
-          <PostLink slug="how-i-run-coding-agents">
-            coding agents
-          </PostLink>{" "}
-          write most of my first drafts while I argue with them.
+          Day to day I work on whatever is most on fire or most unclear, from AI agents to slow
+          queries to build tooling, and review the designs that are hard to undo. The current list
+          is on my{" "}
+          <Link href="/now" className="prose-link">
+            now page
+          </Link>
+          .
         </p>
       </section>
+
+      {work.length > 0 ? (
+        <section className="mt-16">
+          <h2 className="text-xl">Selected work</h2>
+          <ul className="mt-4">
+            {work.map((entry) => (
+              <li key={entry.slug}>
+                <Link
+                  href={`/work/${entry.slug}`}
+                  className="group block border-t border-[var(--border)] py-3"
+                >
+                  <span className="text-[15px] leading-snug group-hover:text-[var(--accent)]">
+                    {entry.data.title}
+                  </span>
+                  <span className="mt-1 block text-sm leading-relaxed text-[var(--muted)]">
+                    {entry.data.summary}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <section className="mt-16">
         <div className="flex items-baseline justify-between">
@@ -198,7 +226,7 @@ export default function Home() {
           </a>
         </p>
         <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
-          {profile.links.map((link) => (
+          {[...profile.links, { label: "RSS", url: "/feed.xml" }].map((link) => (
             <a
               key={link.url}
               href={link.url}

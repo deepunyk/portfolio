@@ -5,6 +5,7 @@ import matter from "gray-matter";
 import readingTime from "reading-time";
 
 import { externalWriting } from "@/content/external-writing";
+import { topics } from "@/content/site";
 
 const blogDirectory = path.join(process.cwd(), "content", "blog");
 
@@ -116,4 +117,19 @@ export function getPostBySlug(slug: string) {
 
 export function formatPostDate(date: string) {
   return dateFormatter.format(new Date(date));
+}
+
+export function groupByTopic<T extends { slug: string }>(posts: T[]) {
+  const groups = topics.map((topic) => ({ ...topic, posts: [] as T[] }));
+  for (const post of posts) {
+    const group = groups.find((g) => g.slugs.includes(post.slug)) ?? groups[groups.length - 1];
+    group.posts.push(post);
+  }
+  return groups.filter((group) => group.posts.length > 0);
+}
+
+export function getRelatedPosts(slug: string, limit = 3) {
+  const posts = getAllPostsMeta();
+  const group = groupByTopic(posts).find((g) => g.posts.some((post) => post.slug === slug));
+  return (group?.posts ?? []).filter((post) => post.slug !== slug).slice(0, limit);
 }

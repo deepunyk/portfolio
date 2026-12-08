@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { formatPostDate, getAllPostsMeta } from "@/lib/blog";
+import { formatPostDate, getAllPostsMeta, groupByTopic } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: "Writing",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
-  const posts = getAllPostsMeta();
+  const groups = groupByTopic(getAllPostsMeta());
 
   return (
     <main className="mx-auto w-full max-w-[640px] flex-1 px-5 pt-16 pb-20 md:pt-24">
@@ -28,17 +28,28 @@ export default function BlogPage() {
         mostly at ClearFeed.
       </p>
 
-      <ul className="mt-10">
-        {posts.map((post) => {
+      <nav className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-sm text-[var(--muted)]">
+        {groups.map((group) => (
+          <a key={group.id} href={`#${group.id}`} className="hover:text-[var(--accent)]">
+            {group.title} <span className="text-[var(--faint)]">{group.posts.length}</span>
+          </a>
+        ))}
+      </nav>
+
+      {groups.map((group) => (
+        <section key={group.id} id={group.id} className="mt-12 scroll-mt-8">
+          <h2 className="text-xl">{group.title}</h2>
+          <ul className="mt-3">
+        {group.posts.map((post) => {
           const meta = post.externalUrl
             ? `${formatPostDate(post.date)}${post.source ? ` · ${post.source} ↗` : ""}`
             : `${formatPostDate(post.date)}${post.readingMinutes ? ` · ${post.readingMinutes} min` : ""}`;
           const body = (
             <>
               <p className="font-mono text-xs text-[var(--faint)]">{meta}</p>
-              <h2 className="mt-1.5 font-sans text-[17px] leading-snug font-medium tracking-normal group-hover:text-[var(--accent)]">
+              <h3 className="mt-1.5 font-sans text-[17px] leading-snug font-medium tracking-normal group-hover:text-[var(--accent)]">
                 {post.title}
-              </h2>
+              </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">{post.description}</p>
             </>
           );
@@ -57,7 +68,20 @@ export default function BlogPage() {
             </li>
           );
         })}
-      </ul>
+          </ul>
+        </section>
+      ))}
+      <p className="mt-12 text-sm text-[var(--muted)]">
+        Also as an{" "}
+        <a href="/feed.xml" className="prose-link">
+          RSS feed
+        </a>
+        , and shorter things in{" "}
+        <Link href="/notes" className="prose-link">
+          notes
+        </Link>
+        .
+      </p>
     </main>
   );
 }

@@ -22,3 +22,59 @@ export const featuredPosts = [
   "scoping-ai-agent-tools-to-the-person-asking",
   "making-cloudwatch-logs-actually-queryable",
 ];
+
+// Topics for the writing page and for "related posts". A post not listed here lands in the
+// last topic.
+export const topics = [
+  {
+    id: "integrations",
+    title: "Integrations",
+    slugs: [
+      "slack-connect-the-one-event-problem",
+      "building-on-top-of-microsoft-teams",
+      "teams-shared-channels-bot-message-behavior",
+      "slack-developer-sandboxes",
+    ],
+  },
+  {
+    id: "reliability",
+    title: "Backend, databases and reliability",
+    slugs: [
+      "three-months-of-database-fixes",
+      "claiming-scheduled-work-atomically-so-concurrent-runs-do-not-duplicate",
+      "making-cron-jobs-boring-in-distributed-systems",
+      "how-i-roll-out-risky-crons-in-production",
+      "the-sqs-long-poll-that-never-came-back",
+      "making-cloudwatch-logs-actually-queryable",
+      "making-sentry-alerts-better-for-http-exceptions",
+      "business-context-logging-with-async-hooks",
+      "making-production-deployments-easier-through-slack",
+    ],
+  },
+  {
+    id: "agents",
+    title: "AI agents and developer tooling",
+    slugs: [
+      "how-i-run-coding-agents",
+      "letting-agents-qa-and-ship-hotfixes",
+      "from-issue-to-draft-pr-with-agents",
+      "moving-from-eslint-to-oxlint",
+      "rethinking-typescript-checks-for-agentic-development",
+      "one-source-of-truth-global-instructions-for-coding-agents",
+      "scoping-ai-agent-tools-to-the-person-asking",
+    ],
+  },
+  {
+    id: "side",
+    title: "Side projects and earlier work",
+    slugs: ["afterthought-screenshots-that-remember", "using-threejs-for-instant-quoting-at-3d-usher"],
+  },
+];
+
+export const nav = [
+  { label: "Writing", href: "/blog" },
+  { label: "Notes", href: "/notes" },
+  { label: "Now", href: "/now" },
+  { label: "Uses", href: "/uses" },
+  { label: "CV", href: "/cv" },
+];
