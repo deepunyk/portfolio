@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { profile, work } from "@/content/site";
+import { featuredPosts, profile } from "@/content/site";
 import { getAllPostsMeta } from "@/lib/blog";
 
 function shortDate(date: string) {
@@ -22,8 +22,7 @@ function PostLink({ slug, children }: { slug: string; children: React.ReactNode 
 
 export default function Home() {
   const posts = getAllPostsMeta();
-  const latestPosts = posts.slice(0, 7);
-  const postTitle = (slug: string) => posts.find((post) => post.slug === slug)?.title ?? slug;
+  const latestPosts = posts.filter((post) => featuredPosts.includes(post.slug));
 
   return (
     <main className="mx-auto w-full max-w-[640px] flex-1 px-5 pt-16 pb-20 md:pt-24">
@@ -38,40 +37,52 @@ export default function Home() {
         />
         <div>
           <h1 className="text-2xl leading-tight">{profile.name}</h1>
-          <p className="text-sm text-[var(--muted)]">Backend engineer, {profile.location}</p>
+          <p className="text-sm text-[var(--muted)]">
+            {profile.role}, {profile.location}
+          </p>
         </div>
       </header>
 
       <section className="mt-10 space-y-5 text-[16px] leading-[1.75]">
         <p>
-          I work on the backend of ClearFeed, which turns Slack and Teams conversations into
-          support tickets. A lot of that is plumbing between other people&apos;s APIs, and most of
-          what I know came from the plumbing breaking: a{" "}
+          I build ClearFeed, a support desk that lives where people already talk. A customer asks
+          something in a shared Slack channel, a Teams chat, WhatsApp, Discord, Telegram, email or a
+          web widget, and on our side it becomes a ticket with an owner, an SLA, a reply that lands
+          back in the same place, and a twin in Zendesk, Jira or Salesforce that stays in sync both
+          ways. More and more often an AI agent answers it before a person sees it.
+        </p>
+        <p>
+          Underneath, that means a backend which assumes every platform it talks to will
+          eventually lie to it. I&apos;ve chased a{" "}
           <PostLink slug="slack-connect-the-one-event-problem">
-            Slack event that arrived once for two installs
+            Slack event that arrived once for two companies
           </PostLink>
-          , a <PostLink slug="the-sqs-long-poll-that-never-came-back">long poll that never returned</PostLink>
-          , a{" "}
+          , a <PostLink slug="the-sqs-long-poll-that-never-came-back">long poll that never came back</PostLink>
+          , and a{" "}
           <PostLink slug="claiming-scheduled-work-atomically-so-concurrent-runs-do-not-duplicate">
             scheduler that fired the same job twice
           </PostLink>
-          . I write some of it up <Link href="/blog" className="prose-link">here</Link>.
+          . Most of what I know came from nights like those, and I write some of it up{" "}
+          <Link href="/blog" className="prose-link">here</Link>.
         </p>
         <p>
           I started that backend from an empty repo in 2021, back when I was the only engineer.
-          It&apos;s the same codebase today, with a backend team of 15 that I lead.
+          Nobody has rewritten it since. It now takes in over 10 million events a day at 99.99%
+          uptime, and the team working on it is 15 engineers that I&apos;ve led since 2024.
         </p>
         <p>
           <span className="font-mono text-xs tracking-wider text-[var(--faint)] uppercase">
             Now
           </span>{" "}
-          Most of my time goes to AI agents that resolve support requests by themselves, about 40%
-          of incoming tickets, including real actions like resetting an Okta password. The rest goes
-          to working out how a team should run when{" "}
-          <PostLink slug="rethinking-typescript-checks-for-agentic-development">
-            coding agents write the first draft
+          Whatever is most on fire, or most unclear. This year that has been a new messaging
+          channel built end to end, UI included, the AI agents that close a good share of tickets
+          on their own, a slow query or two that only showed up at one customer&apos;s scale, and
+          tearing out the build tooling because it was slower than the people using it. I review
+          the designs that are hard to undo, and lately{" "}
+          <PostLink slug="how-i-run-coding-agents">
+            coding agents
           </PostLink>{" "}
-          of most changes.
+          write most of my first drafts while I argue with them.
         </p>
       </section>
 
@@ -116,33 +127,58 @@ export default function Home() {
       </section>
 
       <section className="mt-16">
-        <h2 className="text-xl">Work</h2>
-        <ul className="mt-4">
-          {work.map((entry) => (
-            <li
-              key={`${entry.org}-${entry.title}`}
-              className="flex flex-col gap-1 border-t border-[var(--border)] py-4 sm:flex-row sm:gap-6"
-            >
-              <span className="w-[6.5rem] shrink-0 pt-0.5 font-mono text-xs text-[var(--faint)]">
-                {entry.period}
-              </span>
-              <div>
-                <p className="text-[15px]">
-                  {entry.title} <span className="text-[var(--muted)]">· {entry.org}</span>
-                </p>
-                <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">
-                  {entry.detail}
-                  {entry.post ? (
-                    <>
-                      {" "}
-                      <PostLink slug={entry.post}>{postTitle(entry.post)}</PostLink>
-                    </>
-                  ) : null}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <h2 className="text-xl">On the side</h2>
+        <p className="mt-4 text-[15px] leading-[1.75] text-[var(--muted)]">
+          <a href="https://github.com/deepunyk/afterthought" target="_blank" rel="noopener noreferrer" className="prose-link">
+            Afterthought
+          </a>{" "}
+          started as a weekend in October 2025 because my screenshot folder had become a place
+          things went to die. It&apos;s a Rust and Tauri desktop app that watches the folder, reads
+          each capture with a vision model, and turns the ones that matter into a task with a
+          reminder, plus semantic search over everything else.{" "}
+          <PostLink slug="afterthought-screenshots-that-remember">How it works</PostLink>.
+        </p>
+        <p className="mt-4 text-[15px] leading-[1.75] text-[var(--muted)]">
+          The rest are smaller and mostly came out of work.{" "}
+          <a href="https://github.com/deepunyk/slack-sim" target="_blank" rel="noopener noreferrer" className="prose-link">
+            slack-sim
+          </a>{" "}
+          fires signed Slack events at a local app, so a bot can be tested without a workspace or a
+          tunnel.{" "}
+          <a href="https://github.com/deepunyk/async-context-store" target="_blank" rel="noopener noreferrer" className="prose-link">
+            async-context-store
+          </a>{" "}
+          is typed, isolated async context for Node.js, the problem behind my post on{" "}
+          <PostLink slug="business-context-logging-with-async-hooks">business-context logging</PostLink>.
+          I&apos;ve also had small fixes merged into Slack&apos;s{" "}
+          <a href="https://github.com/slackapi/node-slack-sdk/pull/2693" target="_blank" rel="noopener noreferrer" className="prose-link">
+            Node SDK
+          </a>{" "}
+          and{" "}
+          <a href="https://github.com/slackapi/slack-github-action/pull/666" target="_blank" rel="noopener noreferrer" className="prose-link">
+            GitHub Action
+          </a>, and into{" "}
+          <a href="https://github.com/phasespace-labs/palinode/pull/94" target="_blank" rel="noopener noreferrer" className="prose-link">
+            palinode
+          </a> and{" "}
+          <a href="https://github.com/bogdancolceriu/ansible-rehearse/pull/8" target="_blank" rel="noopener noreferrer" className="prose-link">
+            ansible-rehearse
+          </a>.
+        </p>
+      </section>
+
+      <section className="mt-16">
+        <h2 className="text-xl">Before ClearFeed</h2>
+        <p className="mt-4 text-[15px] leading-[1.75] text-[var(--muted)]">
+          I did contract work while finishing a computer science degree at VTU. At 3D Usher I built an
+          instant-quoting engine that priced 3D parts from their actual geometry, holes and grooves
+          included; Zetwerk later cited it as a key reason for acqui-hiring the company, and I{" "}
+          <PostLink slug="using-threejs-for-instant-quoting-at-3d-usher">wrote about it</PostLink>.
+          At JaanSay I was one of two engineers on a hyperlocal community app in Flutter and Node.js
+          that got to 10,000 users and 300 local businesses on a small DigitalOcean budget. Before
+          either, an internship had me getting a Flutter app to talk to a Unity story engine for a
+          children&apos;s reading app.
+        </p>
       </section>
 
       <footer className="mt-16 border-t border-[var(--border)] pt-6 text-sm text-[var(--muted)]">

@@ -83,6 +83,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: post.title,
     description: post.description,
+    alternates: { canonical: `/blog/${slug}` },
+    openGraph: {
+      type: "article",
+      url: `/blog/${slug}`,
+      title: post.title,
+      description: post.description,
+      publishedTime: post.date,
+      authors: ["Deepak Nayak"],
+      tags: post.tags,
+    },
   };
 }
 

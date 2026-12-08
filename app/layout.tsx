@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
+import { profile, siteUrl } from "@/content/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -19,13 +20,31 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
+const description =
+  "Deepak Nayak, lead engineer in Bengaluru. First engineer at ClearFeed, where he built the backend from an empty repo and now leads the team. Writing on integrations, reliability, Postgres, AI agents and developer tooling.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Deepak Nayak | Lead Engineer",
-    template: "%s | Deepak Nayak",
+    default: `${profile.name} | Lead Engineer`,
+    template: `%s | ${profile.name}`,
   },
-  description:
-    "Deepak Nayak, founding engineer and backend lead at ClearFeed. Notes on event pipelines, ticketing integrations, AI agents in production, and developer tooling.",
+  description,
+  alternates: {
+    canonical: "/",
+    types: { "application/atom+xml": "/feed.xml" },
+  },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: profile.name,
+    title: `${profile.name} | Lead Engineer`,
+    description,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
   icons: {
     icon: [{ url: "/site-icon.svg", type: "image/svg+xml" }],
     shortcut: "/site-icon.svg",

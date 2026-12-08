@@ -6,6 +6,12 @@ import { formatPostDate, getAllPostsMeta } from "@/lib/blog";
 export const metadata: Metadata = {
   title: "Writing",
   description: "Write-ups of production bugs, integration quirks, and tooling changes from my own work.",
+  alternates: { canonical: "/blog" },
+  openGraph: {
+    url: "/blog",
+    title: "Writing | Deepak Nayak",
+    description: "Write-ups of production bugs, integration quirks, and tooling changes from my own work.",
+  },
 };
 
 export default function BlogPage() {

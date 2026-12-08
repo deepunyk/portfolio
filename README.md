@@ -42,4 +42,4 @@ published: true
 
 ## Optional Environment
 
-- `NEXT_PUBLIC_SITE_URL`: canonical site URL used for sitemap generation.
+- `NEXT_PUBLIC_SITE_URL`: overrides the sitemap base URL (defaults to `siteUrl` in `content/site.ts`).
