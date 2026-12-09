@@ -36,7 +36,7 @@ One of two engineers on a hyperlocal community platform (events, RSVPs, donation
 
 ### 3D Usher · Full-Stack Engineer, contract · Dec 2020 – Feb 2021
 
-An instant-quoting engine that priced 3D parts from their actual geometry, holes and grooves included, with a Three.js interface. Cited as a key reason Zetwerk acqui-hired the company. [Write-up](/blog/using-threejs-for-instant-quoting-at-3d-usher).
+An instant-quoting engine that priced 3D parts from their actual geometry, holes and grooves included, with a Three.js interface, [launched publicly in July 2021](https://www.businesswire.com/news/home/20210722005519/en/3D-Usher-launches-an-online-instant-quoting-tool-for-Injection-Molding-3D-Printing-and-Vacuum-Casting). Cited as a key reason Zetwerk acqui-hired the company. [Write-up](/blog/using-threejs-for-instant-quoting-at-3d-usher).
 
 ### Dreamsoft Innovations · Software Engineer Intern · Apr 2020 – Oct 2020
 

@@ -222,7 +222,11 @@ export default function Home() {
           Flutter apps for my college, a local temple and anyone else who asked, a few hardware
           hacks, and some contracts that went further. Two of those stand out. At 3D Usher I built an
           instant-quoting engine that priced 3D parts from their actual geometry, holes and grooves
-          included; Zetwerk later cited it as a key reason for acqui-hiring the company, and I{" "}
+          included. It{" "}
+          <a href="https://www.businesswire.com/news/home/20210722005519/en/3D-Usher-launches-an-online-instant-quoting-tool-for-Injection-Molding-3D-Printing-and-Vacuum-Casting" target="_blank" rel="noopener noreferrer" className="prose-link">
+            launched publicly in July 2021
+          </a>
+          , and Zetwerk later cited it as a key reason for acqui-hiring the company, and I{" "}
           <PostLink slug="using-threejs-for-instant-quoting-at-3d-usher">wrote about it</PostLink>.
           At JaanSay I was one of two engineers on a hyperlocal community app in Flutter and Node.js
           that got to 10,000 users and 300 local businesses on a small DigitalOcean budget. Before
