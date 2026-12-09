@@ -94,6 +94,10 @@ export default function Home() {
           <Link href="/now" className="prose-link">
             now page
           </Link>
+          , and how I go about it is on{" "}
+          <Link href="/how-i-work" className="prose-link">
+            how I work
+          </Link>
           .
         </p>
       </section>
