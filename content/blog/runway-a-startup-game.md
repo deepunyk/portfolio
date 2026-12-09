@@ -1,20 +1,22 @@
 ---
-title: "Runway: A Startup Game Built Over a Thursday Night and a Saturday"
-description: "A browser game where you take one founder from a bedroom to an IPO, built with coding agents on parallel branches and balanced by bots that play it hundreds of times."
+title: "Runway: A Game About Starting a Company"
+description: "I love games and I love building companies. Runway is where the two meet: a browser strategy game where you take one founder from a bedroom to an IPO."
 date: "2026-12-09"
 tags: ["side-project", "game", "react", "phaser", "agentic-development"]
 published: true
 ---
 
-Runway is a startup strategy game that runs in the browser. You make a founder, pick an idea, choose a city, and start in your bedroom with $12k of savings. Each turn is a month. If it goes well you end up with a few offices, a board that is pleased with you and enough revenue to go public. If it doesn't, you run out of cash or get fired by your own board.
+I've spent a lot of my life on two things. One is games. For years that meant playing Dota 2 and Counter-Strike, a lot of both. The other is building companies.
 
-The first commit, already a playable game, is from 9:32 p.m. on a Thursday in November. The last one is from 4:12 p.m. that Saturday. In between are 63 commits and about 16,000 lines of TypeScript, most of it written by coding agents.
+That started in college, with a few very small companies. One was an event management company, Gutthu Events and Management. Another was a grocery app that delivered from local stores, much like what Blinkit and Zepto do now. In 2021 I joined ClearFeed as its first engineer, and I've watched it grow into a team of 15 that sells against companies many times its size.
+
+Runway is where those two meet. It's a startup strategy game that runs in the browser. You make a founder, pick an idea, choose a city, and start in your bedroom with $12k of savings. Each turn is a month. If it goes well you end up with a few offices, a board that is pleased with you and enough revenue to go public. If it doesn't, you run out of cash or get fired by your own board.
 
 ![The startup step of setup: category, audience and sales motion, with the idea written out as one sentence](/blog/runway/setup.webp "Setup. Category, audience and sales motion combine into one idea, and each choice changes how the game plays.")
 
 ## Starting from other games
 
-The first commit already includes a document listing what the management games I like did well. RollerCoaster Tycoon's guests telling you what was wrong in a sentence each. Football Manager's inbox, where most of the game happens through messages. Age of Empires' ages, which change what you can do as a match goes on. Frostpunk's choices that have no right answer. Game Dev Tycoon, which is the closest to this theme and gets solved after a few runs.
+A game about building a company is a management game, so that's where I looked first. Before writing any game code I put together a document of what the ones I like did well. RollerCoaster Tycoon's guests telling you what was wrong in a sentence each. Football Manager's inbox, where most of the game happens through messages. Age of Empires' ages, which change what you can do as a match goes on. Frostpunk's choices that have no right answer. Game Dev Tycoon, which is the closest to this theme and gets solved after a few runs.
 
 Each of those turned into something in Runway. Most decisions arrive in an inbox from people in the company. Stages work like ages: bedroom, garage, seed, Series A and onward, each with a target to reach. Employees say what's bothering them in speech bubbles over their desks. And the idea you pick at the start, say a developer tool for mid-size companies sold self-serve, changes prices, sales cycles and which events show up, so the second run plays differently from the first.
 
@@ -32,7 +34,7 @@ The founder matters more than I expected. Four presets set the starting skills: 
 
 ## How it was built
 
-Most of the code came from agents working in parallel on their own branches. At 11:07 p.m. on Thursday five of them landed in the same minute: rooms, a rival company, a product roadmap, a mobile layout and "juice", the small celebrations that make a turn feel like something happened. Merging them, playing the result and writing down what was broken took the rest of the night.
+I built it the way I build most things now, with coding agents working in parallel on their own branches while I decided what the game should be. At one point five of them landed in the same minute: rooms, a rival company, a product roadmap, a mobile layout and "juice", the small celebrations that make a turn feel like something happened. Merging them, playing the result and writing down what was broken became the rhythm of the whole project.
 
 That loop shaped most of the game. Play a run, notice that decisions didn't register on the first click or that two marks stacked over the same desk, and that list becomes the next batch. The commit that fixed the first round of playtest bugs touches decision clicks, stale markers, the funding history on the end screen, headcounts and the chapter text, which gives a fair idea of what a first playtest finds.
 
@@ -46,7 +48,7 @@ One bot is passive. It takes whatever comes and never makes a real decision. The
 
 When I ran it while writing this, the passive bot never reached an IPO in 1,600 runs. The sensible bot reached one in 38% to 54% of runs depending on the founder, went bankrupt in about 16% to 21%, and was fired by its board in most of the rest. It found its first customer around month six and raised a seed round in month 20 to 25.
 
-The rebalance commit on Thursday night names its targets: first customer around month six, and an IPO in roughly half of the runs with good play. Without the bots, a change to a price or a salary could only be checked by playing another hour. With them, a change to the cost of a hire shows up in the IPO rate a minute later, and a fix for one founder that breaks another shows up in the same table. The all-cash founder, who starts with the fewest skills, is still the weakest.
+The first rebalance names its targets: first customer around month six, and an IPO in roughly half of the runs with good play. Without the bots, a change to a price or a salary could only be checked by playing another hour. With them, a change to the cost of a hire shows up in the IPO rate a minute later, and a fix for one founder that breaks another shows up in the same table. The all-cash founder, who starts with the fewest skills, is still the weakest.
 
 ![A large office with engineering pods, sales floors and support desks, with speech bubbles over the team](/blog/runway/growth-office.webp "Month 60. A growth-stage HQ with 66 people, offices in three more cities and $1.92M in monthly revenue, past the $1.5M needed to go public.")
 
@@ -60,6 +62,6 @@ The inbox is where most of this reaches you. Your head of support wants to talk 
 
 ## Where it is now
 
-The working copy still has changes from after that weekend, and the game isn't online yet. The README already has the steps to put it on itch.io, which take one build command and a zip, so that's the next step.
+The game isn't online yet, and I'm still changing it. The README already has the steps to put it on itch.io, which take one build command and a zip, so that's the next step.
 
-Most commits that weekend added a feature. The ones that changed how the game felt were the rebalances, and every one of those came from a table the bots printed.
+Most commits added a feature. The ones that changed how the game felt were the rebalances, and every one of those came from a table the bots printed.
