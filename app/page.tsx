@@ -178,6 +178,12 @@ export default function Home() {
           <PostLink slug="afterthought-screenshots-that-remember">How it works</PostLink>.
         </p>
         <p className="mt-4 text-[15px] leading-[1.75] text-[var(--muted)]">
+          Runway is a startup strategy game I built with coding agents over a Thursday night and a
+          Saturday in November 2026. You take one founder from a bedroom to an IPO, and bots play
+          it hundreds of times to keep the balance honest.{" "}
+          <PostLink slug="runway-a-startup-game">How it came together</PostLink>.
+        </p>
+        <p className="mt-4 text-[15px] leading-[1.75] text-[var(--muted)]">
           The rest are smaller and mostly came out of work.{" "}
           <a href="https://github.com/deepunyk/slack-sim" target="_blank" rel="noopener noreferrer" className="prose-link">
             slack-sim

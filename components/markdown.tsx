@@ -44,6 +44,19 @@ const components: Components = {
       </a>
     );
   },
+  // Images sit inside a <p>, so the wrapper and caption are spans. The Markdown title becomes the caption.
+  img: ({ src, alt, title }) => (
+    <span className="mt-8 mb-2 block">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={typeof src === "string" ? src : undefined}
+        alt={alt ?? ""}
+        loading="lazy"
+        className="mx-auto block h-auto max-h-[36rem] w-auto max-w-full rounded-lg border border-[var(--border)]"
+      />
+      {title ? <span className="mt-2 block text-sm text-[var(--muted)]">{title}</span> : null}
+    </span>
+  ),
   // Block code is handled by rehype-pretty-code (it adds data-language); only inline code is styled here.
   code: ({ children, className, node, ...props }) => {
     void node;
