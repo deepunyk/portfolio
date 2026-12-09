@@ -1,7 +1,7 @@
 ---
 title: "Runway: A Game About Starting a Company"
 description: "I love games and I love building companies. Runway is where the two meet: a browser strategy game where you take one founder from a bedroom to an IPO."
-date: "2026-12-09"
+date: "2026-11-16"
 tags: ["side-project", "game", "react", "phaser", "agentic-development"]
 published: true
 ---
@@ -10,7 +10,7 @@ I've spent a lot of my life on two things. One is games. For years that meant pl
 
 That started in college, with a few very small companies. One was an event management company, Gutthu Events and Management. Another was a grocery app that delivered from local stores, much like what Blinkit and Zepto do now. In 2021 I joined ClearFeed as its first engineer, and I've watched it grow into a team of 15 that sells against companies many times its size.
 
-Runway is where those two meet. It's a startup strategy game that runs in the browser. You make a founder, pick an idea, choose a city, and start in your bedroom with $12k of savings. Each turn is a month. If it goes well you end up with a few offices, a board that is pleased with you and enough revenue to go public. If it doesn't, you run out of cash or get fired by your own board.
+[Runway](https://deepunyk.github.io/runway/) is where those two meet. It's a startup strategy game that runs in the browser, and you can play it now. You make a founder, pick an idea, choose a city, and start in your bedroom with $12k of savings. Each turn is a month. If it goes well you end up with a few offices, a board that is pleased with you and enough revenue to go public. If it doesn't, you run out of cash or get fired by your own board.
 
 ![The startup step of setup: category, audience and sales motion, with the idea written out as one sentence](/blog/runway/setup.webp "Setup. Category, audience and sales motion combine into one idea, and each choice changes how the game plays.")
 
@@ -62,6 +62,6 @@ The inbox is where most of this reaches you. Your head of support wants to talk 
 
 ## Where it is now
 
-The game isn't online yet, and I'm still changing it. The README already has the steps to put it on itch.io, which take one build command and a zip, so that's the next step.
+You can [play Runway in the browser](https://deepunyk.github.io/runway/), and the code is on [GitHub](https://github.com/deepunyk/runway). Saves stay in your browser, and a run fits in an evening.
 
 Most commits added a feature. The ones that changed how the game felt were the rebalances, and every one of those came from a table the bots printed.

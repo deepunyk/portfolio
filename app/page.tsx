@@ -178,7 +178,10 @@ export default function Home() {
           <PostLink slug="afterthought-screenshots-that-remember">How it works</PostLink>.
         </p>
         <p className="mt-4 text-[15px] leading-[1.75] text-[var(--muted)]">
-          Runway is a startup strategy game, and the place where my love of games meets my love of
+          <a href="https://deepunyk.github.io/runway/" target="_blank" rel="noopener noreferrer" className="prose-link">
+            Runway
+          </a>{" "}
+          is a startup strategy game, and the place where my love of games meets my love of
           building companies. You take one founder from a bedroom to an IPO, and bots play it
           hundreds of times to keep the balance honest.{" "}
           <PostLink slug="runway-a-startup-game">How it came together</PostLink>.
