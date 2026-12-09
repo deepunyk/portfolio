@@ -62,6 +62,6 @@ The inbox is where most of this reaches you. Your head of support wants to talk 
 
 ## Where it is now
 
-You can [play Runway in the browser](https://deepunyk.github.io/runway/), and the code is on [GitHub](https://github.com/deepunyk/runway). Saves stay in your browser, and a run fits in an evening.
+You can [play Runway in the browser](https://deepunyk.github.io/runway/), and the code is on [GitHub](https://github.com/deepunyk/runway). It needs no account, and saves stay in your browser.
 
 Most commits added a feature. The ones that changed how the game felt were the rebalances, and every one of those came from a table the bots printed.
