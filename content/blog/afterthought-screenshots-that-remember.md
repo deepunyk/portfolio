@@ -57,3 +57,5 @@ Importing an old folder means hundreds of images at once, so the processor was r
 It only talks to OpenAI. I'd like it to run on a local model so nothing leaves the machine, and the provider is the main thing I'd make swappable. On Windows the notification action buttons don't work, which is a Tauri limitation I couldn't get around.
 
 Mostly, though, it does the one thing I built it for. The screenshot folder is still a mess. I just don't have to look at it anymore.
+
+*Update: installers for macOS, Windows and Linux are on the [releases page](https://github.com/deepunyk/afterthought/releases/latest). You'll need your own OpenAI API key.*

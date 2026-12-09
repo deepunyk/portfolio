@@ -175,7 +175,11 @@ export default function Home() {
           things went to die. It&apos;s a Rust and Tauri desktop app that watches the folder, reads
           each capture with a vision model, and turns the ones that matter into a task with a
           reminder, plus semantic search over everything else.{" "}
-          <PostLink slug="afterthought-screenshots-that-remember">How it works</PostLink>.
+          <PostLink slug="afterthought-screenshots-that-remember">How it works</PostLink>, or{" "}
+          <a href="https://github.com/deepunyk/afterthought/releases/latest" target="_blank" rel="noopener noreferrer" className="prose-link">
+            download it
+          </a>
+          .
         </p>
         <p className="mt-4 text-[15px] leading-[1.75] text-[var(--muted)]">
           <a href="https://deepunyk.github.io/runway/" target="_blank" rel="noopener noreferrer" className="prose-link">
