@@ -85,7 +85,11 @@ export default function Home() {
         <p>
           I joined in 2021 as the only engineer and wrote the first version of that backend myself.
           We never rewrote it; it grew. It now takes in over 10 million events a day at 99.99%
-          uptime, and I&apos;ve led the team working on it, 15 engineers today, since 2024.
+          uptime, and I&apos;ve{" "}
+          <Link href="/work/leading-the-team" className="prose-link">
+            led the team
+          </Link>{" "}
+          working on it, 15 engineers today, since 2024.
         </p>
         <p>
           Day to day I work on whatever is most on fire or most unclear, from AI agents to slow

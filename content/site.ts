@@ -17,10 +17,10 @@ export const featuredPosts = [
   "three-months-of-database-fixes",
   "how-i-run-coding-agents",
   "from-issue-to-draft-pr-with-agents",
-  "moving-from-eslint-to-oxlint",
+  "one-noisy-conversation-and-a-fifo-queue",
   "building-on-top-of-microsoft-teams",
   "scoping-ai-agent-tools-to-the-person-asking",
-  "making-cloudwatch-logs-actually-queryable",
+  "sixty-days-of-out-of-memory-crashes",
 ];
 
 // Topics for the writing page and for "related posts". A post not listed here lands in the

@@ -12,11 +12,14 @@ I joined ClearFeed as its first engineer and have spent five years building it i
 
 ### Lead Engineer, Backend · Mar 2024 – present
 
-- Lead backend engineering as the engineering team grew to 15+: turn customer asks into PRDs and implementation plans, review hard designs, keep releases moving.
+- Lead backend engineering as the engineering team grew to 15+: turn customer asks into PRDs and implementation plans, review hard designs, keep releases moving. [How I lead the team](/work/leading-the-team).
+- Run the hiring loop and wrote most of its questions (extend a codebase, debug a broken app, build a load balancer), plus a paid work trial and demo round. Wrote the engineer onboarding guide.
+- Run the weekly release process. After a June 2025 outage caused by a hotfix, wrote the hotfix rules and mandatory post-release smoke tests now in the release doc.
 - Took AI agents from prototype to a core product. Customers build agents from tools, workflows and their own docs (RAG). They auto-resolve up to 40% of incoming tickets and run real actions such as Okta password resets, [scoped to the person asking](/blog/scoping-ai-agent-tools-to-the-person-asking).
 - Built a conversational support agent for Slack and web chat that hands off to a human on timeout or request, with per-session token metering that feeds usage billing.
 - Grew the product beyond Slack: customer portal, web chat, Telegram and WhatsApp, all on one shared classification and ticketing pipeline.
 - Brought AI-driven development to the team: coding agents for implementation, review, tests and draft PRs, with engineers owning design and final validation.
+- Led incident response and follow-ups on the event pipeline and API server, including a [60-day out-of-memory hunt](/blog/sixty-days-of-out-of-memory-crashes) and [FIFO queue fairness](/blog/one-noisy-conversation-and-a-fifo-queue).
 - Made shipping faster and safer: parallel QA automation on GitHub Actions, [ESLint to oxlint](/blog/moving-from-eslint-to-oxlint), and a CI guard against freshly published npm packages.
 
 ### Founding Engineer · Aug 2021 – Mar 2024
@@ -52,7 +55,7 @@ Integrated a Flutter app with a Unity story engine for MojiBooks, a children's r
 
 ## Open source
 
-[slack-sim](https://github.com/deepunyk/slack-sim), [async-context-store](https://github.com/deepunyk/async-context-store), [Afterthought](https://github.com/deepunyk/afterthought). Merged fixes in [slackapi/node-slack-sdk](https://github.com/slackapi/node-slack-sdk/pull/2693), [slackapi/slack-github-action](https://github.com/slackapi/slack-github-action/pull/666), [palinode](https://github.com/phasespace-labs/palinode/pull/94) and [ansible-rehearse](https://github.com/bogdancolceriu/ansible-rehearse/pull/8).
+[slack-sim](https://github.com/deepunyk/slack-sim), [async-context-store](https://github.com/deepunyk/async-context-store), [Afterthought](https://github.com/deepunyk/afterthought), [Runway](https://github.com/deepunyk/runway). More on the [projects page](/projects). Merged fixes in [slackapi/node-slack-sdk](https://github.com/slackapi/node-slack-sdk/pull/2693), [slackapi/slack-github-action](https://github.com/slackapi/slack-github-action/pull/666), [palinode](https://github.com/phasespace-labs/palinode/pull/94) and [ansible-rehearse](https://github.com/bogdancolceriu/ansible-rehearse/pull/8).
 
 ## Education
 
