@@ -14,6 +14,10 @@ Most of my work happens in ClearFeed's private repositories. These are the thing
 
 **[Pileup](https://deepunyk.github.io/pileup/)** is a browser simulator of a support team, built to show why a queue that is 85% busy feels fine and one that is 95% busy does not. Tickets arrive at random, agents pick them up, and the simulated waits sit next to the Erlang C prediction. Read [what the numbers show](/blog/pileup-support-queues) or see the [code](https://github.com/deepunyk/pileup).
 
+**[Deload](https://deepunyk.github.io/deload/)** shows what a missed week at the gym costs, using the fitness-fatigue model. Mark the weeks work eats in a training block and see the dip, how long it takes to win back and the best day to test a max. It can also fit the model to your own Strong or Hevy export, in the browser. Read [what the model shows](/blog/deload-what-a-missed-week-costs) or see the [code](https://github.com/deepunyk/deload).
+
+**[Retrylab](https://deepunyk.github.io/retrylab/)** simulates many clients retrying against an API through an outage or a rate limit, with two client configurations side by side. It shows why backoff and jitter alone can leave a server down after the outage ends, and what does bring it back: retry budgets and timeouts that fit the server's queue. Read [the results](/blog/retrylab-retry-storms) or see the [code](https://github.com/deepunyk/retrylab).
+
 ## Tools
 
 **[slack-sim](https://github.com/deepunyk/slack-sim)** fires signed Slack events at a local app, so a bot can be tested without a workspace or a tunnel.

@@ -200,7 +200,13 @@ export default function Home() {
           </a>{" "}
           simulates a support team in the browser, to show why a queue that is 85% busy feels fine
           and one that is 95% busy does not.{" "}
-          <PostLink slug="pileup-support-queues">What the numbers show</PostLink>.
+          <PostLink slug="pileup-support-queues">What the numbers show</PostLink>.{" "}
+          <a href="https://deepunyk.github.io/retrylab/" target="_blank" rel="noopener noreferrer" className="prose-link">
+            Retrylab
+          </a>{" "}
+          does the same for clients retrying against a struggling API, and shows why jitter alone
+          doesn&apos;t bring it back after an outage.{" "}
+          <PostLink slug="retrylab-retry-storms">The results</PostLink>.
         </p>
         <p className="mt-4 text-[15px] leading-[1.75] text-[var(--muted)]">
           The rest are smaller and mostly came out of work.{" "}
