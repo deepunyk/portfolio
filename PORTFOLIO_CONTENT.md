@@ -53,6 +53,16 @@ Length:
 - Say the thing once and move on. A post is done when the story is told, not when it hits a word count. If you cut a section and nothing is lost, it was padding.
 - Do not restate the thesis in the intro, the middle, and the conclusion. State it once, where it lands hardest, usually after the reader has seen the problem.
 
+## Project Posts And Pages
+
+Side projects should read as substantial work with real value, not as quick throwaways.
+
+- Never say or imply how little time something took: no "in an afternoon", "over a weekend", "in one evening", "half an hour later", "by the end of the night", "a quick hack". It makes the project look like a one-off toy. Leave build time out entirely.
+- Show the value instead: who it is for, the concrete question or decision it helps with, and the results it produces (benchmarks, numbers from the code, what it revealed).
+- Show the engineering depth that is really there: how correctness is checked, tests, performance, design choices, hard edges.
+- Coding agents can be mentioned as how it was built, but never as a way of saying it was fast or easy.
+- This applies everywhere a project is described: posts, the projects, now and home pages, and the project's own README.
+
 ## Avoid The AI Tells
 
 The failure mode for these posts is that they come out sounding like an LLM: fluent, symmetrical, over-explained, and hollow. Every item below is a real pattern that has shown up in this repo's posts. Actively avoid them.

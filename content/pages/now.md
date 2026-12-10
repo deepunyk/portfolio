@@ -13,7 +13,7 @@ I lead backend engineering at [ClearFeed](https://clearfeed.ai), and my week goe
 
 I review the designs that are hard to undo, and [coding agents](/blog/how-i-run-coding-agents) write most of my first drafts while I argue with them. Most of my tooling time goes into making that loop something I can trust: [from issue to draft PR](/blog/from-issue-to-draft-pr-with-agents), then [QA and hotfixes](/blog/letting-agents-qa-and-ship-hotfixes).
 
-Outside work, [Afterthought](https://github.com/deepunyk/afterthought) and [Runway](https://deepunyk.github.io/runway/) get the odd weekend, and [Pileup](https://deepunyk.github.io/pileup/) took an afternoon. The rest are on the [projects page](/projects).
+Outside work, [Afterthought](https://github.com/deepunyk/afterthought) and [Runway](https://deepunyk.github.io/runway/) get the odd weekend. The newest is [Pileup](https://deepunyk.github.io/pileup/), a simulator for staffing a support queue. The rest are on the [projects page](/projects).
 
 ---
 

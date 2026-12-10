@@ -50,10 +50,18 @@ That's because the arrivals clump. When three tickets land in the same five minu
 
 **The daily average hides the peak.** With a working-day pattern, quiet at night and busiest from 10 to 2, a team that is 75% busy on average breaches the SLA on 80% of tickets, against 18% for the same volume spread evenly. In my curve the midday peak is more than double the average, so for those four hours the team is at 158% and a queue builds every day. The curve is something I made up and real ones vary a lot, so take the exact number lightly. The point holds anyway: staffing to the daily average says nothing about what happens at 11 in the morning.
 
-## How it was built
+## Using it on a real team
 
-I built this in an afternoon with coding agents. I wrote the types the engine and UI would share, then two agents worked in parallel: one on the simulation, its tests and the benchmark script, the other on the canvas floor, the controls and the charts. The engine's tests run long simulations and fail if the results drift more than 10% from Erlang C, so a broken change to the simulation shows up straight away. The first full benchmark run had the simulation slightly above theory at high load on every row. The agent reran it with fresh seeds and the gap went away, because every row had shared the same eight seeds and so moved together.
+The sliders take the numbers any helpdesk already has: tickets per hour, average handle time, people on shift and the first-response target. Put those in and the utilization readout shows where the team sits on the curve, and the theory column shows the wait and SLA breach rate it settles at. Then the staffing questions become something you can try instead of argue about. How many people does it take to answer 90% of tickets inside 30 minutes? What does one person on leave do to next week? Is it worth merging two product queues into one? Each of those is a slider and a few seconds of watching.
 
-The app is React with hand-drawn SVG charts and a canvas for the floor, no server, hosted on GitHub Pages. The code is on [GitHub](https://github.com/deepunyk/pileup).
+It also explains the thing that usually starts the argument. A team at 90% looks almost exactly like a team at 80% from the inside, because everyone is busy most of the time either way. The difference only shows in the queue, and the queue is what Pileup puts in the middle of the screen.
+
+## How it's built
+
+The engine is a discrete-event simulation in TypeScript with an event heap for completions, two FIFO queues for urgent and normal tickets, and a seeded random generator so every run can be replayed. It handles a few days of simulated time per animation frame, and the benchmark script runs millions of simulated minutes in about half a minute. Wait times go into a fixed-size histogram, so memory stays flat even when an overloaded queue grows to tens of thousands of tickets.
+
+Most of the work went into checking the simulation is right, because a simulator that shows the wrong curve is worse than none. The tests run long simulations and fail if the mean wait or the SLA breach rate drifts more than 10% from Erlang C, along with checks that tickets are never lost, that nobody waits while an agent is idle, and that urgent tickets really do wait less. The first full benchmark had the simulation slightly above theory at high load on every row. The cause was that every row reused the same eight seeds, so their errors moved together. With 32 fresh seeds the ratio to Erlang C came out at 0.997 at 80% load and 0.995 at 90%.
+
+I built it with coding agents working in parallel against a shared set of types: one on the engine, its tests and the benchmark, one on the canvas floor, controls and charts. The app is React with hand-drawn SVG charts, no server, hosted on GitHub Pages. The code and the benchmark are on [GitHub](https://github.com/deepunyk/pileup).
 
 What I haven't modelled is people. Real agents don't pick strictly the oldest ticket, they slow down when the queue is long, and customers who wait too long reply again or give up, which changes the arrival rate itself. Those are all knobs I could add. I don't know yet how much they would change the curve.

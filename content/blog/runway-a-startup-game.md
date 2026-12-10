@@ -26,7 +26,7 @@ The same document also listed what to avoid, mostly from existing startup sims: 
 
 ## Starting from nothing
 
-The first playable version was a dashboard of numbers with a company already in a garage. Half an hour later the dashboard was gone and the company lived in a pixel-art office, and by the end of the night the run started a step earlier, in your bedroom. There's no rent, a small living cost, and the founder's 80 hours a month are the only resource. You build, look for a first customer, or freelance to stretch your savings. Your first hire moves you into a garage.
+The first playable version was a dashboard of numbers with a company already in a garage. The dashboard soon gave way to a pixel-art office, and then the run moved a step earlier, into your bedroom. There's no rent, a small living cost, and the founder's 80 hours a month are the only resource. You build, look for a first customer, or freelance to stretch your savings. Your first hire moves you into a garage.
 
 The founder matters more than I expected. Four presets set the starting skills: a hacker builds faster, a hustler sells and raises better, and a bootstrapper has a smaller set of skills and more savings. Skills grow with whatever you spend the month doing. A founder who has spent two years selling is a better salesperson than the one who started.
 
