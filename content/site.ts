@@ -45,6 +45,8 @@ export const topics = [
       "making-cron-jobs-boring-in-distributed-systems",
       "how-i-roll-out-risky-crons-in-production",
       "the-sqs-long-poll-that-never-came-back",
+      "one-noisy-conversation-and-a-fifo-queue",
+      "sixty-days-of-out-of-memory-crashes",
       "making-cloudwatch-logs-actually-queryable",
       "making-sentry-alerts-better-for-http-exceptions",
       "business-context-logging-with-async-hooks",

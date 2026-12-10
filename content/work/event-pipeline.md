@@ -25,6 +25,8 @@ Later in 2023 a poller reading from an SQS queue started stopping with no error 
 
 Scheduled work was the third. Cron jobs spread across several app instances and many customers' data needed coordination, which I wrote about in [Making cron jobs boring in distributed systems](/blog/making-cron-jobs-boring-in-distributed-systems). In 2026 I hit the same problem again with a scheduler that could fire twice, and solved it with a single `UPDATE … RETURNING` that claims a row, described in [When the scheduler can fire twice](/blog/claiming-scheduled-work-atomically-so-concurrent-runs-do-not-duplicate).
 
+The hardest lessons came later, when one conversation could hold up everyone else's: a poison message that crashed the service every eight minutes, and a bot that kept talking to our bot until the queue held over 170,000 messages. Both are in [One noisy conversation and a FIFO queue](/blog/one-noisy-conversation-and-a-fifo-queue).
+
 ## What it let us do
 
 We never rewrote it, even as Microsoft Teams, more helpdesks, WhatsApp and Telegram arrived on top of it. That mattered a lot when there was one engineer.
