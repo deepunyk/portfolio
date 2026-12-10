@@ -1,7 +1,7 @@
 ---
 title: "From Issue to Draft PR With Agents"
 description: "Each issue gets its own worktree, database and ports, a few critics that argue with the plan, and a test matrix someone else checks. Most of the rules came from PRs I didn't want to read."
-date: "2026-11-30"
+date: "2026-12-04"
 tags: ["agentic-development", "developer-tools", "testing"]
 published: true
 ---

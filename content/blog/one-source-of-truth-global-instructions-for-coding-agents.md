@@ -1,7 +1,7 @@
 ---
 title: "One Source of Truth: Global Instructions for Claude, Codex, and Other Coding Agents"
 description: "A practical way to share agent guidance across tools without turning one global file into an instruction dump."
-date: "2026-05-03"
+date: "2026-05-04"
 tags: ["ai-agents", "codex", "claude-code", "developer-tools"]
 published: true
 ---
@@ -19,7 +19,7 @@ The setup I prefer has one canonical file and small tool-specific entrypoints ar
 On my Windows machine, the shared file lives here:
 
 ```text
-C:\Users\clear\.config\ai-agent\INSTRUCTIONS.md
+C:\Users\me\.config\ai-agent\INSTRUCTIONS.md
 ```
 
 It contains rules that apply across repositories:
@@ -31,7 +31,7 @@ It contains rules that apply across repositories:
 - do not push, deploy, or send messages unless asked;
 - read more specific workflow guidance when the task needs it.
 
-That file is the source of truth. It is not a Codex file or a Claude file. It is just the shared policy that both tools should follow.
+That file is the source of truth, the shared policy both tools follow, and neither tool owns it.
 
 ## The pointer files
 
@@ -40,11 +40,11 @@ Codex has a user-level `AGENTS.md` under its configured home directory. Claude C
 The Codex file can say:
 
 ```markdown
-<!-- Shared guidance is maintained in C:\Users\clear\.config\ai-agent\INSTRUCTIONS.md. -->
+<!-- Shared guidance is maintained in C:\Users\me\.config\ai-agent\INSTRUCTIONS.md. -->
 
 Before starting work, read and follow:
 
-C:\Users\clear\.config\ai-agent\INSTRUCTIONS.md
+C:\Users\me\.config\ai-agent\INSTRUCTIONS.md
 ```
 
 Claude Code supports importing Markdown files with the `@path/to/file` form, so its entrypoint can be:
@@ -52,7 +52,7 @@ Claude Code supports importing Markdown files with the `@path/to/file` form, so 
 ```markdown
 # Shared personal guidance
 
-@C:/Users/clear/.config/ai-agent/INSTRUCTIONS.md
+@C:/Users/me/.config/ai-agent/INSTRUCTIONS.md
 ```
 
 The exact syntax is tool-specific. The principle is the same: each agent gets a native entrypoint, and every entrypoint leads to the same content. Codex documents user instructions under `$CODEX_HOME` and aggregates them with repository instructions, while Claude Code loads user and project memory files and supports imports. The [Codex agent loop documentation](https://openai.com/index/unrolling-the-codex-agent-loop/) and [Claude Code memory documentation](https://code.claude.com/docs/en/memory) describe those mechanisms in more detail.
@@ -71,16 +71,16 @@ For example:
 When the task matches one of these workflows, read the referenced document first:
 
 - GitHub pull request comments:
-  C:\Users\clear\.config\ai-agent\docs\pull-request-comments.md
+  C:\Users\me\.config\ai-agent\docs\pull-request-comments.md
 
 - AWS or production access:
-  C:\Users\clear\.config\ai-agent\docs\aws-access.md
+  C:\Users\me\.config\ai-agent\docs\aws-access.md
 
 - Starting or debugging the local stack:
-  C:\Users\clear\.config\ai-agent\docs\local-stack.md
+  C:\Users\me\.config\ai-agent\docs\local-stack.md
 
 - Drafting or sending external communication:
-  C:\Users\clear\.config\ai-agent\docs\external-communication.md
+  C:\Users\me\.config\ai-agent\docs\external-communication.md
 ```
 
 This keeps the baseline instructions short. A task about adding an inline review comment does not need to load local Docker instructions. A read-only production investigation does not need the guide for writing a blog post.
@@ -133,6 +133,6 @@ There are a few habits that keep this arrangement from turning into another pile
 - remove stale references when paths or tools change;
 - test the setup in each agent after changing an import or pointer.
 
-The important part is the boundary between the files. Global instructions answer, “How should this agent work in general?” Workflow documents answer, “What must happen for this particular kind of task?” Repository instructions answer, “What is true about this codebase?”
+Each kind of file answers a different question. Global instructions answer, “How should this agent work in general?” Workflow documents answer, “What must happen for this particular kind of task?” Repository instructions answer, “What is true about this codebase?”
 
-Once those questions have separate homes, Claude, Codex, and the other agents do not need identical configuration systems. They only need reliable paths to the same decisions.
+The agents still have different configuration systems, and I haven't tried to change that. Each one just needs a short path to the same files.

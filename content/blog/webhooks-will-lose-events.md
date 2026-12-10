@@ -1,12 +1,12 @@
 ---
 title: "Webhooks Will Lose Events"
 description: "Lessons from ClearFeed's first months in production: an exception queue nobody read, a bot that was gone from a channel we thought was active, and the reconciliation crons that fixed both."
-date: "2022-01-24"
+date: "2023-11-14"
 tags: ["slack", "sqs", "crons", "reliability"]
 published: true
 ---
 
-I joined ClearFeed in July 2021, and within a few weeks we had our first version of message processing in production. Slack sent us events, we put them on an SQS queue, and a consumer classified each message and stored it. In the first week, some messages simply never made it into the database, and we couldn't tell why.
+I joined ClearFeed in August 2021, and within a few weeks we had our first version of message processing in production. Slack sent us events, we put them on an SQS queue, and a consumer classified each message and stored it. In the first week, some messages simply never made it into the database, and we couldn't tell why.
 
 The next six months taught me something I've built around ever since: event-driven state will drift, so every piece of it needs something that checks it against the source.
 
@@ -40,11 +40,4 @@ Over the next two months I wrote three:
 
 None of these are clever. Each is a query, a comparison with the source of truth, and a correction. When I later reviewed tests for the bot-membership cron, the rule was the same: mock the Slack API to return two channels, and check that the third one, which Slack didn't return, becomes inactive.
 
-## What I took from it
-
-- Webhooks are lossy. Pair every piece of state that events change with a periodic job that compares it against the source.
-- Keep calls to other services outside database transactions, and treat "already in the state I wanted" as success.
-- Anything with an intermediate state like "processing" needs a sweeper for when the process handling it dies.
-- A dead-letter or exception queue without an owner is just a slower way to lose data.
-
-Later, the same thinking shaped how we ran [crons across several instances](/blog/making-cron-jobs-boring-in-distributed-systems) and [rolled out risky ones](/blog/how-i-roll-out-risky-crons-in-production).
+The same thinking later shaped how we ran [crons across several instances](/blog/making-cron-jobs-boring-in-distributed-systems) and [rolled out risky ones](/blog/how-i-roll-out-risky-crons-in-production).

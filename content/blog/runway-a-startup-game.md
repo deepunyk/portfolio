@@ -1,7 +1,7 @@
 ---
 title: "Runway: A Game About Starting a Company"
 description: "I love games and I love building companies. Runway is where the two meet: a browser strategy game where you take one founder from a bedroom to an IPO."
-date: "2026-11-16"
+date: "2026-11-12"
 tags: ["side-project", "game", "react", "phaser", "agentic-development"]
 published: true
 ---

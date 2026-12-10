@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Markdown } from "@/components/markdown";
 import { formatPostDate } from "@/lib/blog";
 import { getEntries } from "@/lib/content";
+import { pageSocial } from "@/lib/seo";
 
 const description = "Short notes on things I learned at work, too small for a post.";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   title: "Notes",
   description,
   alternates: { canonical: "/notes" },
-  openGraph: { url: "/notes", title: "Notes | Deepak Nayak", description },
+  ...pageSocial("/notes", "Notes", description),
 };
 
 type NoteData = { title: string; date: string };

@@ -1,7 +1,7 @@
 ---
 title: "Three Months of Database Fixes"
 description: "About ninety database fixes went into our backend this autumn, from me and most of the team. Some were indexes, some were rewrites, one was a cache key. The pattern was in picking what to fix, not how."
-date: "2026-12-02"
+date: "2026-12-01"
 tags: ["postgres", "performance", "backend"]
 published: true
 ---

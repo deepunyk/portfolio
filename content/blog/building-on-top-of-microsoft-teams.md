@@ -1,7 +1,7 @@
 ---
 title: "Building on Top of Microsoft Teams: Bot Events, Graph APIs, and the Mental Model That Helped"
 description: "What helped while building a Teams integration for a real product, without pretending it is just one API and one happy path."
-date: "2026-03-31"
+date: "2026-03-02"
 tags: ["microsoft-teams", "bot-framework", "microsoft-graph", "integrations"]
 published: true
 ---

@@ -89,7 +89,7 @@ export default function Home() {
           <Link href="/work/leading-the-team" className="prose-link">
             led the team
           </Link>{" "}
-          working on it, 15 engineers today, since 2024.
+          working on it, now 15+ engineers, since 2024.
         </p>
         <p>
           Day to day I work on whatever is most on fire or most unclear, from AI agents to slow
@@ -175,7 +175,7 @@ export default function Home() {
           <a href="https://github.com/deepunyk/afterthought" target="_blank" rel="noopener noreferrer" className="prose-link">
             Afterthought
           </a>{" "}
-          started as a weekend in October 2025 because my screenshot folder had become a place
+          started in October 2025 because my screenshot folder had become a place
           things went to die. It&apos;s a Rust and Tauri desktop app that watches the folder, reads
           each capture with a vision model, and turns the ones that matter into a task with a
           reminder, plus semantic search over everything else.{" "}
@@ -207,6 +207,15 @@ export default function Home() {
           does the same for clients retrying against a struggling API, and shows why jitter alone
           doesn&apos;t bring it back after an outage.{" "}
           <PostLink slug="retrylab-retry-storms">The results</PostLink>.
+        </p>
+        <p className="mt-4 text-[15px] leading-[1.75] text-[var(--muted)]">
+          <a href="https://deepunyk.github.io/deload/" target="_blank" rel="noopener noreferrer" className="prose-link">
+            Deload
+          </a>{" "}
+          is for people who lift and have jobs that sometimes eat a week. It uses the
+          fitness-fatigue model to show what a missed week costs and how long it takes to win back,
+          and it can fit that model to your own Strong or Hevy log.{" "}
+          <PostLink slug="deload-what-a-missed-week-costs">What the model shows</PostLink>.
         </p>
         <p className="mt-4 text-[15px] leading-[1.75] text-[var(--muted)]">
           The rest are smaller and mostly came out of work.{" "}

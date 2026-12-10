@@ -1,7 +1,7 @@
 ---
 title: "Deload: What a Missed Week at the Gym Really Costs"
 description: "A browser tool built on the fitness-fatigue model. Mark the weeks work eats, see the dip and how long it takes to win back, and fit the model to your own Strong or Hevy log."
-date: "2026-09-21"
+date: "2026-08-24"
 tags: ["side-project", "simulation", "fitness", "react", "agentic-development"]
 published: true
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Afterthought: Screenshots That Remember"
-description: "A weekend desktop app that watches my screenshot folder, reads each capture with a vision model, and turns the ones that matter into tasks with reminders."
+description: "A desktop app that watches my screenshot folder, reads each capture with a vision model, and turns the ones that matter into tasks with reminders."
 date: "2025-10-26"
 tags: ["side-project", "rust", "tauri", "ai"]
 published: true
@@ -8,13 +8,13 @@ published: true
 
 I take a lot of screenshots. A bug someone reported, a graph during an incident, a line from a design doc, a flight time. I almost never open the folder again. It's full of files named like `Screenshot 2025-09-14 223104.png`, and the only one I can ever find is the newest.
 
-So one Saturday morning in October I started [Afterthought](https://github.com/deepunyk/afterthought). The first commit is at 8:44 a.m. By the end of Sunday it watched my screenshot folder, read each new capture with a vision model, filed it under a category, pulled out a task if there was one, and reminded me about it. I spent the next few evenings making it something I'd actually keep open.
+So I built [Afterthought](https://github.com/deepunyk/afterthought). It watches my screenshot folder, reads each new capture with a vision model, files it under a category, pulls out a task if there is one, and reminds me about it. Then I kept at it until it was something I'd actually leave open all day.
 
 ## What it does
 
 It's a desktop app built with Tauri: Rust for the backend, React for the UI, SQLite for storage. Everything lives on my machine. A screenshot only leaves it when it's sent to OpenAI for analysis. The screenshots in this post use example captures I made up, so my own folder stays private.
 
-When a new image lands in a watched folder, a small prompt asks whether it should go in the vault. The first version imported everything automatically. I added the prompt late on the first night, because half of what I screenshot is a meme or something I'm sending to someone and will never need again. Auto-importing all of it made the vault as useless as the folder.
+When a new image lands in a watched folder, a small prompt asks whether it should go in the vault. The first version imported everything automatically. I added the prompt because half of what I screenshot is a meme or something I'm sending to someone and will never need again. Auto-importing all of it made the vault as useless as the folder.
 
 ![The New Image Detected prompt showing a sprint retro board, with an optional notes box and Skip or Add to Vault buttons](/blog/afterthought/pending.webp "The prompt for a new screenshot. Notes typed here, like “follow up Monday”, go to the model along with the image.")
 
@@ -28,7 +28,7 @@ Once accepted, the image goes on a background queue. The model gets the image an
 
 The first version asked for "any actionable tasks", and the model was generous. A screenshot of a review with a few comments became a few tasks. A board screenshot became a backlog. I'd open the app to a list longer than the one I was trying to escape.
 
-By Sunday morning the prompt said, in capitals, to create exactly one task per screenshot and fold everything else into its description. That turned out to match how I actually use screenshots. I take one because there's one thing I need to come back to, even when the image shows ten.
+The prompt now says, in capitals, to create exactly one task per screenshot and fold everything else into its description. That turned out to match how I actually use screenshots. I take one because there's one thing I need to come back to, even when the image shows ten.
 
 ![Detail view of a terminal screenshot with a webhook signature error, its extracted text, a note, and one related high-priority task](/blog/afterthought/detail.webp "One screenshot, one task. A stack trace becomes a single high-priority fix, with the extracted text kept alongside.")
 
@@ -58,4 +58,4 @@ It only talks to OpenAI. I'd like it to run on a local model so nothing leaves t
 
 Mostly, though, it does the one thing I built it for. The screenshot folder is still a mess. I just don't have to look at it anymore.
 
-*Update: installers for macOS, Windows and Linux are on the [releases page](https://github.com/deepunyk/afterthought/releases/latest). You'll need your own OpenAI API key.*
+*Update, December 2026: installers for macOS, Windows and Linux are on the [releases page](https://github.com/deepunyk/afterthought/releases/latest). You'll need your own OpenAI API key.*

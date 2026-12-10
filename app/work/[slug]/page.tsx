@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { Markdown } from "@/components/markdown";
 import { getWork, getWorkEntries } from "@/lib/work";
+import { pageSocial } from "@/lib/seo";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: entry.data.title,
     description: entry.data.summary,
     alternates: { canonical: `/work/${slug}` },
-    openGraph: { url: `/work/${slug}`, title: entry.data.title, description: entry.data.summary },
+    ...pageSocial(`/work/${slug}`, entry.data.title, entry.data.summary),
   };
 }
 

@@ -1,6 +1,6 @@
 ---
 title: "pkill -f can kill the shell that runs it"
-date: "2026-12-03"
+date: "2026-11-30"
 ---
 
 Agents like to restart a dev server with `pkill -f node`. The agent's own shell is running a command line that contains "node", so `pkill` matches that shell too and kills it. The tool call just disappears with no useful error.

@@ -27,4 +27,4 @@ The two talk over Tailscale SSH, and the second machine's home directory is moun
 
 ## Side projects
 
-Rust and Tauri for [Afterthought](/blog/afterthought-screenshots-that-remember), Next.js for this site.
+Rust and Tauri for [Afterthought](/blog/afterthought-screenshots-that-remember). React and Phaser for [Runway](/blog/runway-a-startup-game). Plain TypeScript engines with hand-drawn SVG charts for the simulators ([Pileup](/blog/pileup-support-queues), [Retrylab](/blog/retrylab-retry-storms), [Deload](/blog/deload-what-a-missed-week-costs)), hosted on GitHub Pages. Next.js for this site.

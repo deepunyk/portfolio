@@ -1,7 +1,7 @@
 ---
 title: "Moving Our Backend From ESLint to oxlint"
 description: "Commits went from 18 seconds to about one, and full-repo lint from 94 seconds to under six. The work was in keeping the rules we actually relied on."
-date: "2026-11-25"
+date: "2026-11-19"
 tags: ["typescript", "linting", "developer-tools", "agentic-development"]
 published: true
 ---

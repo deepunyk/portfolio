@@ -12,7 +12,7 @@ HTTP client failures are a good example. If an application throws because an out
 
 ## Fixing it in beforeSend
 
-The fix here wasn't a new tool or a wrapper around the HTTP client. It was a small `beforeSend` hook in Sentry, which runs right before the event goes out, and is a fine place to look at the original exception, recognize it came from an HTTP client, and reshape the event before it leaves.
+The fix ended up being a small `beforeSend` hook in Sentry, which runs right before the event goes out, and is a fine place to look at the original exception, recognize it came from an HTTP client, and reshape the event before it leaves.
 
 There were three things worth doing there: fingerprint the event on the request and outcome, rename the exception so the issue title reads like the failed request, and attach the response body when it's what actually explains the failure.
 
@@ -107,16 +107,8 @@ If you fingerprint on the raw URL and that URL has IDs, query strings, or timest
 
 Before attaching a response body to an event, it's worth checking whether the payload can carry tokens or personal data, whether it's large enough to make Sentry noisy, whether it's JSON, plain text, or an HTML error page, and whether you actually want the whole thing or just a couple of fields. A good default is to keep only what answers "why did the upstream reject this," and to leave the sanitization step in place regardless.
 
-## How I'd test this
+## Testing it
 
-This kind of change is easy to feel good about and still get wrong. A few things worth checking deliberately:
-
-1. Trigger the same endpoint with two different statuses, like `401` and `500`, and confirm Sentry creates separate issues.
-2. Trigger two different endpoints with the same status and confirm they don't collapse into one.
-3. Check that the response payload shows up in event extras when it's actually useful.
-4. Verify auth headers and other sensitive fields aren't present in the captured event.
-5. If the URL is dynamic, confirm the normalization doesn't explode the issue count.
-
-That last one matters more than it sounds — it's easy to improve grouping on paper and make it too granular in practice.
+The quickest check is to hit one endpoint with a `401` and then a `500` and see two issues appear, then hit two different endpoints with the same status and see that they stay apart. After that, open a captured event and look for auth headers that shouldn't be there. If your URLs carry IDs, watch the issue count for a few days after shipping; grouping that looks right in a test can still split into hundreds of issues on real traffic.
 
 HTTP exceptions carry a request, a response, a status code, and a remote system boundary, and preserving that in Sentry is most of what makes the alert usable. A good alert should read like how you'd describe the incident to another engineer. `AxiosError at line 184` doesn't do that. `POST /billing/subscriptions 422` does.

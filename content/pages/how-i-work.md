@@ -16,7 +16,7 @@ I review the designs that are hard to undo, and I'd rather spend my time there t
 
 ## Keeping releases moving
 
-The team went from one engineer to 15. Along the way I put effort into the unglamorous parts of shipping: QA automation that runs in parallel on GitHub Actions, a move from ESLint and Prettier to oxlint and oxfmt, and a CI guard that blocks npm packages that were published a moment ago.
+The team went from one engineer to more than 15. Along the way I put effort into the unglamorous parts of shipping: QA automation that runs in parallel on GitHub Actions, a move from ESLint and Prettier to oxlint and oxfmt, and a CI guard that blocks npm packages that were published a moment ago.
 
 ## With coding agents
 

@@ -1,7 +1,7 @@
 ---
 title: "Finding Postgres Deadlocks in a Node App"
 description: "Three lock problems from a Sequelize codebase: a row lock that waited instead of failing, a transaction that deadlocked against itself, and a real deadlock between two flows."
-date: "2024-06-24"
+date: "2024-07-08"
 tags: ["postgres", "nodejs", "sequelize", "debugging"]
 published: true
 ---
@@ -36,9 +36,3 @@ The message was processed correctly on retry, and the race is hard to reproduce 
 4. Check the application logs around that moment for two flows touching the same entity at the same time.
 
 The query in the error is only where the deadlock was noticed. Any earlier statement in the same transaction can hold the lock that caused it.
-
-## What I took from it
-
-- Decide whether a worker should wait for a lock or fail fast, and say so in the query.
-- With Sequelize, a query that forgets `{ transaction }` can hang against its own transaction, and Postgres won't call it a deadlock.
-- For a real deadlock, read the database's log of both transactions and reason about each transaction as a whole, not just the statement that was killed.

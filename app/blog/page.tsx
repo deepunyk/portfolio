@@ -2,16 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { formatPostDate, getAllPostsMeta, groupByTopic } from "@/lib/blog";
+import { pageSocial } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Writing",
   description: "Write-ups of production bugs, integration quirks, and tooling changes from my own work.",
   alternates: { canonical: "/blog" },
-  openGraph: {
-    url: "/blog",
-    title: "Writing | Deepak Nayak",
-    description: "Write-ups of production bugs, integration quirks, and tooling changes from my own work.",
-  },
+  ...pageSocial("/blog", "Writing", "Write-ups of production bugs, integration quirks, and tooling changes from my own work."),
 };
 
 export default function BlogPage() {

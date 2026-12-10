@@ -7,7 +7,7 @@ order: 4
 published: true
 ---
 
-I was ClearFeed's only engineer for a while, and I've led the engineering team since 2024. It is 15 engineers today. Most of the job is the same as it was with one engineer: keep the product working and keep shipping. The difference is that I now do it through how we hire, how people learn the system, and how code gets to production.
+I was ClearFeed's only engineer for a while, and I've led the engineering team since 2024. It is 15+ engineers today. Most of the job is the same as it was with one engineer: keep the product working and keep shipping. The difference is that I now do it through how we hire, how people learn the system, and how code gets to production.
 
 ## Hiring
 

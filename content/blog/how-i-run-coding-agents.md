@@ -1,12 +1,12 @@
 ---
 title: "How I Run Coding Agents"
 description: "Two machines, a phone, and an assistant called Chai that turns every request into its own agent thread. The first version polled everything; the one I use now waits until I ask."
-date: "2026-12-05"
+date: "2026-12-08"
 tags: ["agentic-development", "developer-tools", "claude-code"]
 published: true
 ---
 
-For most of this year I merged somewhere between 2 and 21 pull requests a month at work. In the last four weeks I merged 84. Most of them were written by agents, and almost all of that came from a set of scripts and skills I've been rewriting nearly every day for months.
+For most of this year I merged somewhere between 2 and 21 pull requests a month at work. In the last four weeks I merged 84. Most of them were written by agents, and almost all of that came from a set of scripts and skills I've been rewriting nearly every day for weeks.
 
 This is what that setup looks like now, including the first version, which was wrong in a way I suspect is common.
 
@@ -14,7 +14,7 @@ This is what that setup looks like now, including the first version, which was w
 
 I sit at a desktop running Omarchy Linux. None of the agents run there. They run on a second machine under the desk, which I call predator, an Ubuntu box with enough RAM to hold a dozen Postgres databases and a few Chrome instances at once. Everything talks over Tailscale, so I can reach the same agents from my phone.
 
-The agents are Claude Code and Codex sessions, and I talk to them through T3 Code, which gives each session a thread in a desktop app or on my phone. On predator, repositories live under `~/Code`. The global instructions both tools read are the ones I wrote about [earlier this year](/blog/one-source-of-truth-global-instructions-for-coding-agents).
+The agents are Claude Code and Codex sessions, and I talk to them through T3 Code, which gives each session a thread in a desktop app or on my phone. On predator, repositories live under `~/Code`. The global instructions both tools read grew out of the ones I wrote about [earlier this year](/blog/one-source-of-truth-global-instructions-for-coding-agents), back when they lived on a Windows machine.
 
 That split mattered more than I expected. A session on predator keeps running when I close my laptop, and a session I start from my phone is the same one I pick up at my desk.
 

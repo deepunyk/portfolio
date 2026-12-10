@@ -1,7 +1,7 @@
 ---
 title: "When the Bug Is in Slack"
 description: "Messages we posted with a custom name and avatar showed our app's identity on Slack for iOS. Getting it fixed meant proving it wasn't us, narrowing it down, and following up until Slack shipped a fix."
-date: "2024-12-23"
+date: "2025-01-13"
 tags: ["slack", "integrations", "debugging"]
 published: true
 ---
@@ -24,9 +24,4 @@ Then it went quiet, so I kept following up. A few days later I emailed support a
 
 Slack's first response had taken about three days. Later replies came in under half a day. After customers updated the app, it was fixed.
 
-## What I took from it
-
-- Before escalating, rule yourself out. Show that your payload is unchanged and narrow the bug to a specific client or platform.
-- Search for others hitting the same thing. A two-year-old report tells you it's a platform bug, and helps the platform's support find it.
-- A clear, reproducible report gets prioritised much faster than "it's broken for our customers".
-- Keep following up. A small company can still get a fix from a large platform if the report is good and someone keeps asking.
+Most of what moved it was the report itself: only iOS affected, our payload unchanged, and a two-year-old thread showing the bug wasn't ours. That, and asking again when it went quiet.

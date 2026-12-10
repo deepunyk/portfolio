@@ -1,6 +1,6 @@
 ---
 title: "Pileup: Why Support Queues Explode at 85%"
-description: "A small browser simulator of a support queue, checked against Erlang C. Five people at 80% busy is fine. Five people at 95% busy means a six-times longer wait, and one more person brings it back."
+description: "A browser simulator of a support queue, checked against Erlang C. Five people at 80% busy is fine. Five people at 95% busy means a six-times longer wait, and one more person brings it back."
 date: "2026-10-07"
 tags: ["side-project", "simulation", "queueing-theory", "react", "agentic-development"]
 published: true

@@ -1,7 +1,7 @@
 ---
 title: "Collapsing a Burst of Slack Messages Into One"
 description: "People split one question across several quick Slack messages. Treating them as one meant debouncing at the domain level, row locks across nodes, one transaction per message, and teaching every other event about the wait."
-date: "2022-04-20"
+date: "2022-07-11"
 tags: ["slack", "postgres", "concurrency", "design"]
 published: true
 ---
@@ -42,9 +42,4 @@ The fix was the same for each: when an edit, delete or reaction arrives for a pe
 
 The wait itself had side effects too. Our automated QA tests assumed messages were processed within 30 seconds, and the wait broke that assumption. The feature shipped behind a setting, so it could be turned off.
 
-## What I took from it
-
-- Debouncing belongs in the domain, not only at the transport. The unit that matters is "one person asking one thing", not "one event".
-- Keep the source of truth in the database and use queues only to schedule work.
-- Give each independent unit of work its own transaction, and give every retry loop a cap.
-- Once you add a waiting state, every other event type has to be taught about it.
+The wait itself was a few lines of code. Nearly every bug after launch came from some other event that assumed it wasn't there.

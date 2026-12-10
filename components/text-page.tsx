@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { Markdown } from "@/components/markdown";
 import { getEntry } from "@/lib/content";
+import { pageSocial } from "@/lib/seo";
 
 type PageData = { title: string; description: string; updated?: string };
 
@@ -16,7 +17,7 @@ export function textPageMetadata(slug: string): Metadata {
     title: page.data.title,
     description: page.data.description,
     alternates: { canonical: `/${slug}` },
-    openGraph: { url: `/${slug}`, title: page.data.title, description: page.data.description },
+    ...pageSocial(`/${slug}`, page.data.title, page.data.description),
   };
 }
 

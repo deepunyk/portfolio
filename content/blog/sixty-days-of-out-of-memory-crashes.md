@@ -1,7 +1,7 @@
 ---
 title: "Sixty Days of Out-of-Memory Crashes"
 description: "Our API server kept running out of memory for two months with no single cause. It took a row explosion from LEFT JOINs, off-heap buffers, repeated decryption, client retries and a single task in production."
-date: "2026-06-22"
+date: "2026-06-29"
 tags: ["nodejs", "postgres", "memory", "incidents", "reliability"]
 published: true
 ---
@@ -48,9 +48,4 @@ I raised the minimum to two tasks. It doesn't fix any query, but it means a depl
 
 Other fixes landed in the same stretch: a user-sync cron and a channel-sync cron were rewritten by teammates, and the stories API got lighter. We rolled the risky ones out gradually. After all of it, the API server went two weeks without a crash, after two months of frequent ones.
 
-What I took from it:
-
-- When there is no single root cause, look for the things that turn a slow request into a dead server. Retries and a single task were multipliers, not causes.
-- Log the full `process.memoryUsage()` in Node, not just heap size. Our problem was mostly off-heap.
-- Check row counts for queries that join several one-to-many tables, using your biggest records rather than typical ones.
-- A getter that does real work will be called more often than you expect.
+The retries and the single task never caused a crash on their own. They turned one slow request into two dead servers, which is why the crashes looked so random for so long. The off-heap growth would have been easier to spot if we had been logging the full `process.memoryUsage()` from the start instead of heap size alone.

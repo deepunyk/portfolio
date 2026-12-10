@@ -1,7 +1,7 @@
 ---
 title: "Business-Context Logging With async_hooks, Not Just Request IDs"
 description: "We wanted logs to carry business identifiers automatically, not just request IDs. The useful lesson was that async context propagation is also a lifecycle problem, and a naive map-based store can quietly turn observability code into a memory leak."
-date: "2023-05-10"
+date: "2023-03-22"
 tags: ["nodejs", "async-hooks", "logging", "observability"]
 published: true
 ---
@@ -44,15 +44,15 @@ createHook({
 
 Attach metadata once, copy it to child async resources, read it later from anywhere in the call chain. On the surface that feels complete. It only models half the lifecycle, though: we'd written the part where async resources are born, and hadn't been disciplined about the part where they die.
 
-## Ownership, not just get and set
+## Ownership
 
-Passing IDs through every function is ugly, but replacing that ugliness with hidden async state isn't free. Writing `set()` and `get()` isn't the hard part. Knowing when data stops being owned is.
+Passing IDs through every function is ugly, but replacing that ugliness with hidden async state isn't free. Writing `set()` and `get()` is easy; the hard question is when the data stops being owned.
 
 If you keep per-async-resource state in a map, you've also taken on responsibility for the lifetime of those entries. When cleanup is incomplete or inconsistent, those records accumulate quietly, and nothing in the API shape warns you that your observability layer is now holding memory on behalf of async resources you stopped thinking about a long time ago. Observability code lives on hot paths. If it leaks, it leaks everywhere.
 
 ## Reading the platform more closely
 
-This was the kind of bug that forces a closer read of platform internals instead of trusting the simple shape of the abstraction. Closing the gap meant fixing my mental model of async resource lifecycles, not the logger API.
+This was the kind of bug that forces a closer read of platform internals instead of trusting the simple shape of the abstraction. The logger API was fine. What I had to fix was my understanding of async resource lifecycles.
 
 `async_hooks` lets you observe when new resources are initialized, but if you're storing per-resource data you also need to care about cleanup events, and about the difference between the currently executing async resource, the resource that triggered a child resource, and the moment that resource is actually destroyed. Once I looked at the problem through that lens it stopped feeling mysterious. We were managing state whose lifetime was coupled to async resources, which meant cleanup belonged in the core design, not an afterthought.
 
@@ -78,7 +78,7 @@ createHook({
 }).enable();
 ```
 
-That `destroy` hook is the real lesson: if you store context per async resource, you need a cleanup strategy tied to that resource's lifecycle. Without it, you don't have context propagation. You have context retention.
+If you store context per async resource, you need cleanup tied to that resource's lifecycle. Without the `destroy` hook, every context we ever copied stayed in the map.
 
 ## Once it was safe
 
@@ -106,12 +106,10 @@ One part I liked about the final design: the context mechanism wasn't only for l
 
 Sentry is good at telling you something failed. Logs are better for the surrounding sequence of events. Sharing business context between the two beats having one request ID in logs, a different event ID in Sentry, and no obvious way to connect either back to the domain object you actually care about.
 
-## Flow boundaries, not just request boundaries
+## Flow boundaries
 
 Request middleware is the common example for this kind of context, but some of the more useful cases are background or event-driven flows with no request middleware shape to lean on. In one consumer path, the code sets `accountId` at the start of handling a message, does the work, and clears it in a `finally` block. That's a small detail, but it makes the flow boundary explicit: context enters at the start of the async workflow, child async work inherits it automatically, and flow-specific values clear when the workflow ends. The same idea holds up in cron jobs and other queue handlers, where the useful boundary isn't an HTTP request at all but just "this unit of business work."
 
-## What I'd keep from this
+Downstream services that persist application logs ended up falling back to the same execution context too, which I hadn't planned for.
 
-The convenience is easy to sell: you stop threading IDs through every function, logs get more domain-aware, Sentry gets better context for free, and downstream services that persist application logs can fall back to execution context when needed.
-
-The discipline side matters more and is less obvious: async context storage is stateful infrastructure, and cleaning it up is part of correctness, not an optimization you can defer. That's what the first version taught me, at the cost of a memory leak I'll write up separately. If I were setting this up again, I'd test it more like infrastructure than a helper library — nested promise chains, timers, queue consumers, cleanup under sustained load — and I'd watch memory while doing it, not just whether the log lines look right. The happy path on something like this always looks great. Whether it stays invisible under pressure is the real question.
+What I'd do differently is test it like infrastructure rather than a helper library: nested promise chains, timers, queue consumers, sustained load, with memory on a graph the whole time. The first version produced perfect log lines right up until it ran out of memory.

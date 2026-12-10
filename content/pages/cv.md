@@ -55,7 +55,7 @@ Integrated a Flutter app with a Unity story engine for MojiBooks, a children's r
 
 ## Open source
 
-[slack-sim](https://github.com/deepunyk/slack-sim), [async-context-store](https://github.com/deepunyk/async-context-store), [Afterthought](https://github.com/deepunyk/afterthought), [Runway](https://github.com/deepunyk/runway). More on the [projects page](/projects). Merged fixes in [slackapi/node-slack-sdk](https://github.com/slackapi/node-slack-sdk/pull/2693), [slackapi/slack-github-action](https://github.com/slackapi/slack-github-action/pull/666), [palinode](https://github.com/phasespace-labs/palinode/pull/94) and [ansible-rehearse](https://github.com/bogdancolceriu/ansible-rehearse/pull/8).
+[slack-sim](https://github.com/deepunyk/slack-sim), [async-context-store](https://github.com/deepunyk/async-context-store), [Afterthought](https://github.com/deepunyk/afterthought), [Runway](https://github.com/deepunyk/runway), [Pileup](https://github.com/deepunyk/pileup), [Retrylab](https://github.com/deepunyk/retrylab), [Deload](https://github.com/deepunyk/deload). More on the [projects page](/projects). Merged fixes in [slackapi/node-slack-sdk](https://github.com/slackapi/node-slack-sdk/pull/2693), [slackapi/slack-github-action](https://github.com/slackapi/slack-github-action/pull/666), [palinode](https://github.com/phasespace-labs/palinode/pull/94) and [ansible-rehearse](https://github.com/bogdancolceriu/ansible-rehearse/pull/8).
 
 ## Education
 

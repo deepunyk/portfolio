@@ -1,14 +1,14 @@
 ---
 title: "When The Scheduler Can Fire Twice: Claiming Scheduled Work With One UPDATE … RETURNING"
-description: "When a scheduled job can be invoked more than once at the same time, the reliable fix is not a distributed lock. It is one UPDATE … RETURNING that claims a row by flipping its status, plus a lease that recovers work if a run stalls."
-date: "2026-04-19"
+description: "A scheduled job that could be invoked more than once at the same time, and how one UPDATE … RETURNING that flips a row's status, plus a lease for stalled runs, kept two runs from doing the same work."
+date: "2026-04-06"
 tags: ["cron", "distributed-systems", "leaderless-coordination", "backend", "reliability"]
 published: true
 ---
 
 A lot of scheduled work looks safe right up until the scheduler fires twice.
 
-I had a job like that. It ran on a schedule, syncing a batch of per-account records to an external API. The per-account work was ordinary. The awkward part was the substrate: it was a serverless function invoked on a schedule, and nothing prevented two invocations from overlapping. The scheduler could fire again before the previous run finished. A manual trigger could land on top of a scheduled one. The platform did not promise exactly-once invocation, and it would have been a mistake to build as if it did.
+I had a job like that. It ran on a schedule, syncing a batch of per-account records to an external API. The per-account work was ordinary. The trouble was where it ran: a serverless function invoked on a schedule, and nothing prevented two invocations from overlapping. The scheduler could fire again before the previous run finished. A manual trigger could land on top of a scheduled one. The platform did not promise exactly-once invocation, and it would have been a mistake to build as if it did.
 
 Two runs picking up the same accounts at the same time means duplicate upstream calls, double writes, and confusion that is hard to unwind. The fix had to make sure each unit of work was claimed by exactly one run, without assuming the scheduler would cooperate.
 
@@ -29,7 +29,7 @@ Each account had its own configuration row in a table. Two columns turned that r
 
 `IDLE` means nobody is working on it. `IN_PROGRESS` means a run owns it. `FAILED` means a run tried and gave up, so it is safe to retry. `started_at` is the lease, more on that below.
 
-With those columns in place, claiming a row stops being a read followed by a write. It becomes one statement.
+With those columns in place, claiming a row takes one statement instead of a read followed by a write.
 
 ## Claiming a row
 
@@ -64,7 +64,7 @@ if (claimed.length === 0) return;
 
 Because the database applies the `UPDATE` and the `RETURNING` in one atomic step, two runs hitting this at the same instant cannot both win. The first one's status change makes the row ineligible for the second. One run gets the row back. The other gets nothing and stops.
 
-That's the whole coordination scheme: a status column and a statement that's atomic by definition, with no lock and no Redis involved.
+That's the whole coordination scheme: a status column and one atomic statement, all inside the database the job already used.
 
 ## Recovering from a stalled run
 
@@ -82,7 +82,7 @@ With that clause, a stalled row heals itself on the next scheduled run, which se
 
 `status` and `started_at` have to land in the same `UPDATE`, though. If they were two statements, a run could die between them and leave a row `IN_PROGRESS` with a stale or null `started_at`, and the recovery logic above stops working. Keeping them together means a claimed row always carries an honest lease, even if the run crashes a millisecond after claiming it.
 
-## Failures shouldn't abort the batch
+## Failures inside a batch
 
 The claim gives you the rows. The processing loop is where a second discipline matters: if a batch contains several accounts and one throws, the wrong behavior is to let that exception escape and kill the run. The accounts that were claimed but never reached would get left in `IN_PROGRESS`, relying entirely on the lease to recover them later, which works but is wasteful and noisy.
 
@@ -104,7 +104,7 @@ for (const config of claimed) {
 
 The `FAILED` status does double duty: it records that something went wrong, and it makes the row eligible again next time, so a transient upstream blip gets retried automatically instead of stranding the account.
 
-The `.catch` on the failure update isn't paranoia, either. If the database itself is flaky, the last thing you want is the error-handling path throwing and taking the whole loop down with it.
+The `.catch` on the failure update is there for when the database itself is flaky, so the error-handling path can't throw and take the whole loop down with it.
 
 ## The manual trigger
 
@@ -114,6 +114,6 @@ Instead, the manual trigger runs the exact same claim logic, with the `where` na
 
 ## Locking vs. state machines
 
-Framing this as a state-machine question instead of a locking question is what made it easy to get right. A lock asks "is someone allowed to do this right now?" An atomic claim asks "did this run win responsibility for this row?" The second question is easier to answer correctly, because the database is already good at making a single `UPDATE` atomic, and it's already the source of truth for everything else the job cares about.
+Thinking of it as a small state machine is what made it easy to get right. A lock asks "is someone allowed to do this right now?" An atomic claim asks "did this run win responsibility for this row?" The second question is easier to answer correctly, because the database is already good at making a single `UPDATE` atomic, and it's already the source of truth for everything else the job cares about.
 
 The scheduler can fire twice, or five times, and it doesn't matter: only one run can ever flip a given row to `IN_PROGRESS`, and a row that gets abandoned mid-flight finds its way back to `IDLE` or `FAILED` on its own.

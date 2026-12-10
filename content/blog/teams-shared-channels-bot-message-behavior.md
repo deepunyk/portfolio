@@ -16,11 +16,11 @@ The app wasn't half-configured. The manifest support was in place, the app had b
 
 Shared channels are close enough to standard channels that you expect the same bot behavior, and that expectation gets stronger the more things are already working: the bot works in a standard channel, the app is installed correctly, the shared-channel manifest support is declared, the bot can read channel messages through Graph, and `@mention`-driven interactions still arrive. With all of that checked off, it's natural to assume you're one setting away from the rest working too.
 
-What's actually going on is a platform boundary, not a missing setting. In the shared-channel case, ambient message ingestion just doesn't behave like it does in standard channels. For shared channels, a bot can be present and still not receive event-style notifications for every message posted there. Standard channels will trigger your ingestion flow on any regular message; shared channels only surface bot-directed interactions like `@mentions`. Being in the channel and being able to observe every message in real time turn out to be two different guarantees. That's easy to miss when you're designing a feature on top of Teams, because installation, presence, and read access don't imply push-style message coverage.
+No setting fixes it. In the shared-channel case, ambient message ingestion just doesn't behave like it does in standard channels. For shared channels, a bot can be present and still not receive event-style notifications for every message posted there. Standard channels will trigger your ingestion flow on any regular message; shared channels only surface bot-directed interactions like `@mentions`. Being in the channel and being able to observe every message in real time turn out to be two different guarantees. That's easy to miss when you're designing a feature on top of Teams, because installation, presence, and read access don't imply push-style message coverage.
 
-## Setup still matters, it just isn't the fix
+## Setup
 
-A few things are still worth verifying for shared channels, mostly so you don't end up debugging two problems at once: the app manifest should declare `supportsChannelFeatures: tier1`, the app needs to be installed in the parent team, and it needs to be added or enabled inside the shared channel itself. Get those right and you still won't get bot events for regular messages. If you've done all three and plain messages still don't produce events, that's not a broken setup, it's the design.
+A few things are still worth verifying for shared channels, mostly so you don't end up debugging two problems at once: the app manifest should declare `supportsChannelFeatures: tier1`, the app needs to be installed in the parent team, and it needs to be added or enabled inside the shared channel itself. Get those right and you still won't get bot events for regular messages. If you've done all three and plain messages still don't produce events, the setup is fine; that is how shared channels work.
 
 ## Treating it as a polling problem
 
@@ -46,8 +46,6 @@ This is the part that affects your data model, and it showed up early in testing
 
 ## What I'd build for this
 
-For a shared-channel setup that needs to feel close to real-time, the pieces are: bot events for direct interactions like mentions, a scheduled delta poller for shared-channel message discovery, a persisted delta checkpoint per channel, a re-fetch of replies whenever a root message shows up in delta, and your own diffing logic for edits and deletes. It's not as clean as a real push stream, but it's predictable, and in integration work predictable tends to win.
+For a shared-channel setup that needs to feel close to real-time, the pieces are: bot events for direct interactions like mentions, a scheduled delta poller for shared-channel message discovery, a persisted delta checkpoint per channel, a re-fetch of replies whenever a root message shows up in delta, and your own diffing logic for edits and deletes. It's not as clean as a real push stream, and the 60-second poll means shared-channel messages arrive late by up to a minute.
 
 Testing this is worth doing as its own pass rather than assuming the standard-channel path covers it: post a new root message in a standard channel and confirm the bot gets it, then do the same in a shared channel and confirm only `@mentions` reach the bot. Run the delta sync to completion and store the `deltaLink`. Add a reply to an old thread and check that the parent reappears in delta. Edit a root message and a reply and check your reconciliation logic catches both. Delete a root message and make sure your internal model can represent that cleanly.
-
-None of this means Teams is inconsistent for no reason. It means shared channels are a different integration surface than standard channels, and once you stop expecting them to behave the same way, the rest of the design falls into place.

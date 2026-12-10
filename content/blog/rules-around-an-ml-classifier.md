@@ -34,8 +34,4 @@ The promise rule moved to the end. It now only applies if nothing more specific 
 
 The model owner agreed, and I reordered the rules.
 
-## What I took from it
-
-When deterministic rules sit around a model, they shouldn't branch on the model's own output. If they do, the model is deciding which rules are allowed to correct it, and any secondary signal it produces can quietly change that. A single, explicit order makes every decision traceable: you can point at the rule that fired.
-
-It also makes the rules testable without the model. Each rule is a function of the message and its context, and the order is a list you can read.
+Looking back, the bug was that the rules branched on the model's output at all. A secondary flag nobody was watching got to decide which rules could correct the model. With one fixed order you can point at the rule that fired, and the rules can be tested without the model running.

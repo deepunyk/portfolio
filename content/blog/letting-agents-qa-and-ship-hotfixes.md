@@ -1,7 +1,7 @@
 ---
 title: "Letting Agents QA and Ship Hotfixes"
 description: "A QA agent that checks what's actually deployed before it tests anything, a hotfix agent that does everything except deploy, and the hook that says no."
-date: "2026-12-09"
+date: "2026-11-27"
 tags: ["agentic-development", "testing", "developer-tools"]
 published: true
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Rethinking TypeScript Checks for Agentic Development"
 description: "What changed when agents started writing most of the code, and why that made an always-on TypeScript checker a poor use of local memory."
-date: "2026-07-20"
+date: "2026-08-03"
 tags: ["typescript", "agentic-development", "developer-tools", "memory"]
 published: true
 ---
@@ -24,7 +24,7 @@ Keeping a checker running made sense in that workflow. The developer was produci
 
 Our workflow has changed. Agents now write a large part of the code. The unit of work is often a request that produces a group of related edits, not a person typing each line in sequence. Once the agent has finished, it can run a complete type check over the result. That is a better point to spend the memory than keeping a heavyweight checker alive while the server waits for the next change.
 
-This does not make TypeScript less useful. It changes when the useful feedback arrives.
+TypeScript is just as useful as before; the feedback simply arrives at a different point.
 
 ## Moving the check
 
@@ -56,4 +56,4 @@ The workflow is also easier to explain now:
 
 Inline checking is still available. It is just opt-in, because not every development session needs to pay for it.
 
-The interesting part was not removing a tool. It was noticing that the tool had been designed around a manual coding loop, while the coding loop had changed underneath it. In agentic development, the right question is often not whether a check is valuable, but whether it needs to run continuously or reliably at the end of a unit of work.
+The checker had been set up for a manual coding loop, and the loop had changed underneath it without anyone revisiting the setup. With agents doing most of the edits, the question for a check is whether it has to run continuously or only reliably at the end of a piece of work.

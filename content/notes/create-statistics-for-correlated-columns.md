@@ -1,6 +1,6 @@
 ---
 title: "CREATE STATISTICS for columns that move together"
-date: "2026-12-01"
+date: "2026-12-06"
 ---
 
 The Postgres planner assumes filters on different columns are independent. When two columns are strongly correlated, it multiplies their selectivities, decides the combined filter matches almost nothing, and can pick a plan that's badly wrong. We had a lookup that skipped a perfectly good index and scanned a whole channel by timestamp for exactly this reason.

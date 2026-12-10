@@ -1,7 +1,7 @@
 ---
 title: "One Noisy Conversation and a FIFO Queue"
 description: "Two incidents where a single conversation held up event processing for everyone, and what they taught us about visibility timeouts, retries and fairness in SQS FIFO queues."
-date: "2026-08-12"
+date: "2026-07-13"
 tags: ["aws", "sqs", "incidents", "reliability", "debugging"]
 published: true
 ---

@@ -24,9 +24,4 @@ To check the change, I ran staging with and without it. Without the fix, app-ser
 
 I was deliberate about scope. Node's documentation discourages using `async_hooks` directly, so this was a cheap fix for the leak rather than a long-term design. I enabled it in app-server and the events handler first, and left the service that receives Slack webhooks alone until it had run cleanly for a while, because a bug there would mean dropped events. It moved to that service later.
 
-## What I took from it
-
-- When memory only goes up, look at what is filling the heap, not just how big it is. The leak was a huge number of tiny, identical objects.
-- Any library that hooks into the async lifecycle is infrastructure. Check whether it's maintained, and read how it cleans up.
-- Roll fixes to the riskiest service last, even when the fix is small.
-- Today, `AsyncLocalStorage` from `node:async_hooks` does this job and is the right default. The [async-context-store](https://github.com/deepunyk/async-context-store) package I wrote later builds on it.
+These days `AsyncLocalStorage` from `node:async_hooks` does this job, and it's what I'd use. The [async-context-store](https://github.com/deepunyk/async-context-store) package I wrote later builds on it.

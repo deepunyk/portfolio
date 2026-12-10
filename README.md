@@ -1,6 +1,6 @@
 # Portfolio Site
 
-Minimal, interview-focused portfolio built with Next.js App Router and file-based blog posts.
+Deepak Nayak's personal site and blog, deepaknayak.online. Next.js App Router with file-based content.
 
 ## Stack
 
@@ -19,8 +19,14 @@ App runs at `http://localhost:3000`.
 
 ## Content Model
 
-- Profile and homepage content: `content/site.ts`
-- Blog posts: `content/blog/*.md`
+- Home page, featured posts and topics: `app/page.tsx`, `content/site.ts`
+- Pages (CV, Now, Projects, Uses, How I work): `content/pages/*.md`
+- Case studies: `content/work/*.md`
+- Blog posts: `content/blog/*.md`, images in `public/blog/<post>/`
+- Short notes: `content/notes/*.md`
+- Posts published elsewhere: `content/external-writing.ts`
+
+Writing rules are in `PORTFOLIO_CONTENT.md`; read it before changing any copy.
 
 Each post uses front matter:
 
@@ -36,7 +42,7 @@ published: true
 
 ## Maintenance Flow
 
-1. Update profile and experience in `content/site.ts`.
+1. Update experience in `content/pages/cv.md` and profile details in `content/site.ts`.
 2. Add a markdown post file in `content/blog`.
 3. Run `npm run lint` and `npm run build` before deploying.
 

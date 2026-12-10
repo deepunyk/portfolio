@@ -1,7 +1,7 @@
 ---
 title: "Slack Connect And The One Event Problem When Your App Is Installed Twice"
 description: "In a Slack Connect channel, installing the same app on both workspaces does not mean you will receive two Events API deliveries. The fix starts with the event envelope, not the business logic."
-date: "2023-11-14"
+date: "2025-07-14"
 tags: ["slack", "slack-connect", "events-api", "integrations"]
 published: true
 ---
