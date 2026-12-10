@@ -76,7 +76,7 @@ export const topics = [
   {
     id: "side",
     title: "Side projects and earlier work",
-    slugs: ["runway-a-startup-game", "afterthought-screenshots-that-remember", "using-threejs-for-instant-quoting-at-3d-usher"],
+    slugs: ["runway-a-startup-game", "pileup-support-queues", "afterthought-screenshots-that-remember", "using-threejs-for-instant-quoting-at-3d-usher"],
   },
 ];
 

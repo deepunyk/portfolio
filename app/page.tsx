@@ -195,6 +195,14 @@ export default function Home() {
           <PostLink slug="runway-a-startup-game">How it came together</PostLink>.
         </p>
         <p className="mt-4 text-[15px] leading-[1.75] text-[var(--muted)]">
+          <a href="https://deepunyk.github.io/pileup/" target="_blank" rel="noopener noreferrer" className="prose-link">
+            Pileup
+          </a>{" "}
+          simulates a support team in the browser, to show why a queue that is 85% busy feels fine
+          and one that is 95% busy does not.{" "}
+          <PostLink slug="pileup-support-queues">What the numbers show</PostLink>.
+        </p>
+        <p className="mt-4 text-[15px] leading-[1.75] text-[var(--muted)]">
           The rest are smaller and mostly came out of work.{" "}
           <a href="https://github.com/deepunyk/slack-sim" target="_blank" rel="noopener noreferrer" className="prose-link">
             slack-sim

@@ -12,6 +12,8 @@ Most of my work happens in ClearFeed's private repositories. These are the thing
 
 **[Afterthought](https://github.com/deepunyk/afterthought)** is a desktop app that watches the screenshot folder, reads each capture with a vision model, and turns the ones that matter into tasks with reminders, with semantic search over everything else. Rust, Tauri and SQLite, with installers for macOS, Windows and Linux. [Download it](https://github.com/deepunyk/afterthought/releases/latest) or read [how it works](/blog/afterthought-screenshots-that-remember).
 
+**[Pileup](https://deepunyk.github.io/pileup/)** is a browser simulator of a support team, built to show why a queue that is 85% busy feels fine and one that is 95% busy does not. Tickets arrive at random, agents pick them up, and the simulated waits sit next to the Erlang C prediction. Read [what the numbers show](/blog/pileup-support-queues) or see the [code](https://github.com/deepunyk/pileup).
+
 ## Tools
 
 **[slack-sim](https://github.com/deepunyk/slack-sim)** fires signed Slack events at a local app, so a bot can be tested without a workspace or a tunnel.
