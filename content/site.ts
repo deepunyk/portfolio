@@ -74,6 +74,7 @@ export const topics = [
 export const nav = [
   { label: "Writing", href: "/blog" },
   { label: "Notes", href: "/notes" },
+  { label: "Projects", href: "/projects" },
   { label: "Now", href: "/now" },
   { label: "Uses", href: "/uses" },
   { label: "CV", href: "/cv" },

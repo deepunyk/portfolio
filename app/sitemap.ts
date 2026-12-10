@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/`,
       lastModified: new Date(),
     },
-    ...["/blog", "/notes", ...["now", "uses", "cv", "how-i-work"].filter((slug) => getEntry("pages", slug)).map((slug) => `/${slug}`)].map((route) => ({
+    ...["/blog", "/notes", ...["now", "projects", "uses", "cv", "how-i-work"].filter((slug) => getEntry("pages", slug)).map((slug) => `/${slug}`)].map((route) => ({
       url: `${baseUrl}${route}`,
       lastModified: new Date(),
     })),
