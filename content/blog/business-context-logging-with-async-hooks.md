@@ -1,7 +1,7 @@
 ---
 title: "Business-Context Logging With async_hooks, Not Just Request IDs"
 description: "We wanted logs to carry business identifiers automatically, not just request IDs. The useful lesson was that async context propagation is also a lifecycle problem, and a naive map-based store can quietly turn observability code into a memory leak."
-date: "2022-12-14"
+date: "2023-05-10"
 tags: ["nodejs", "async-hooks", "logging", "observability"]
 published: true
 ---
